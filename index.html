@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raven House</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FFD23F">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Raven House">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+<style>:root {
+  /* Raven House: black ink on butter and yellow, thick outlines, hard sticker shadows. A person's colour fills what they have done. */
+  --yellow: #FFD23F;
+  --butter: #FFF6D6;
+  --ink: #14141A;
+  --white: #FFFFFF;
+  --muted: #4A4A55;
+  --rule: #E3D7A6;
+  --c0: #FF7A59; --c1: #B79CFF; --c2: #5FD6B5; --c3: #7DB5FF;
+  --display: "Bowlby One", "Arial Black", Impact, sans-serif;
+  --body: Outfit, "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--butter); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.4; -webkit-text-size-adjust: 100%; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.reset :focus-visible, .savebar :focus-visible { outline-color: var(--yellow); }
+h1, h2, h3, h4, p { margin: 0; }
+h1, h2, h3 { text-wrap: balance; }
+
+[data-p="all"] { --pc: var(--yellow); }
+
+.band { background: var(--yellow); border-bottom: 4px solid var(--ink); }
+.inner { max-width: 760px; margin: 0 auto; padding: 16px 16px 14px; display: flex; flex-direction: column; gap: 12px; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 14px 16px 96px; display: flex; flex-direction: column; gap: 16px; }
+.wide { max-width: 1080px; }
+
+.top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 10px; font: 400 26px/1 var(--display); letter-spacing: 0.01em; }
+.brand svg { width: 47px; height: 50px; flex: none; }
+.todaydate { font-weight: 600; font-size: 15px; }
+
+.people { display: flex; flex-wrap: wrap; gap: 8px; }
+.people button { min-height: 44px; padding: 0 14px; background: var(--white); border: 3px solid var(--ink); border-radius: 999px; font-weight: 800; font-size: 15px; }
+.people button[aria-pressed="true"] { background: var(--pc); box-shadow: 3px 3px 0 var(--ink); }
+.people button[data-me="all"][aria-pressed="true"] { background: var(--ink); color: var(--yellow); box-shadow: none; }
+
+.tabs { display: flex; gap: 4px; border-bottom: 3px solid var(--ink); padding-bottom: 8px; overflow-x: auto; }
+.tabs a { padding: 8px 11px; border-radius: 10px; text-decoration: none; color: var(--ink); font-weight: 800; white-space: nowrap; }
+.tabs a[aria-current="page"] { background: var(--ink); color: var(--yellow); }
+@media (max-width: 460px) { .tabs { justify-content: space-between; gap: 0; } .tabs a { padding: 8px 6px; font-size: 14.5px; } .people { gap: 6px; } .people button { padding: 0 9px; font-size: 13.5px; } }
+
+.daybar, .stepper { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.daybar button, .stepper button { width: 46px; height: 46px; border-radius: 12px; border: 3px solid var(--ink); background: var(--white); box-shadow: 3px 3px 0 var(--ink); font-size: 22px; font-weight: 800; line-height: 1; }
+.dayname { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.dayname strong, .stepper strong { font: 400 20px/1.15 var(--display); }
+.dayname span, .linkish { font-weight: 600; font-size: 14px; }
+.linkish { background: none; border: 0; padding: 2px 4px; text-decoration: underline; }
+
+.progress { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 15px; font-variant-numeric: tabular-nums; }
+.bar { flex: 1; height: 16px; background: var(--white); border: 3px solid var(--ink); border-radius: 99px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--pc); }
+
+.list { display: flex; flex-direction: column; gap: 10px; }
+.slot { font: 400 13px var(--display); letter-spacing: 0.06em; text-transform: uppercase; margin-top: 6px; }
+.job { display: grid; grid-template-columns: 28px 1fr; align-items: center; gap: 12px; width: 100%; text-align: left; padding: 10px 14px; min-height: 54px; background: var(--white); border: 3px solid var(--ink); border-radius: 14px; box-shadow: 4px 4px 0 var(--ink); }
+.tick { width: 26px; height: 26px; border-radius: 8px; border: 3px solid var(--ink); background: var(--white); position: relative; }
+.job[aria-checked="true"] { background: var(--pc); box-shadow: none; transform: translate(3px, 3px); }
+.job[aria-checked="true"] .tick { background: var(--ink); }
+.job[aria-checked="true"] .tick::after { content: ""; position: absolute; left: 6px; top: 1px; width: 6px; height: 12px; border: solid var(--yellow); border-width: 0 3px 3px 0; transform: rotate(45deg); }
+.jt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.jn { font-weight: 600; overflow-wrap: anywhere; }
+.jm { color: var(--muted); font-size: 14.5px; }
+.job[aria-checked="true"] .jn { text-decoration: line-through; }
+.job[aria-checked="true"] .jm { color: var(--ink); }
+.none { color: var(--muted); font-size: 15px; }
+
+.reset { background: var(--ink); color: var(--white); border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 10px; margin-top: 6px; }
+.reset h3 { font: 400 18px var(--display); color: var(--yellow); display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.reset h3 span { font: 800 14px var(--body); }
+.zone { font-weight: 600; }
+.reset .job { box-shadow: none; color: var(--ink); }
+.reset .job[aria-checked="true"] { transform: none; }
+.reset .none { color: #E9E9EF; }
+
+.card { background: var(--white); border: 3px solid var(--ink); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.card h3 { font: 400 18px/1.2 var(--display); }
+.card p { max-width: 65ch; }
+.habits dl { margin: 0; display: grid; gap: 8px; }
+.habits dt { font-weight: 800; }
+.habits dd { margin: 0; color: var(--muted); }
+
+.grid { display: grid; gap: 20px; grid-template-columns: 1fr; }
+@media (min-width: 720px) { .grid { grid-template-columns: 1fr 1fr; } }
+.pcard { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.pcard h2 { font: 400 19px var(--display); background: var(--pc); border: 3px solid var(--ink); border-radius: 99px; padding: 6px 16px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.pcard h2 span { font: 800 14px var(--body); font-variant-numeric: tabular-nums; }
+
+.chip { display: inline-block; font-size: 13px; font-weight: 800; padding: 0 9px; border-radius: 99px; background: var(--pc); border: 2px solid var(--ink); margin-right: 4px; white-space: nowrap; }
+.plain { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+.plain li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 6px; }
+.day h3 { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.day h3 span { font: 800 14px var(--body); }
+.sub { padding-left: 14px; border-left: 4px solid var(--ink); }
+
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; }
+.field { display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 800; }
+.field input, .field select { background: var(--white); border: 3px solid var(--ink); border-radius: 10px; padding: 8px 10px; min-height: 46px; font-weight: 400; max-width: 100%; }
+.field.grow { flex: 1 1 220px; }
+.btn { background: var(--ink); color: var(--yellow); border: 3px solid var(--ink); border-radius: 12px; padding: 9px 16px; font-weight: 800; min-height: 46px; }
+.btn.ghost { background: var(--white); color: var(--ink); box-shadow: 3px 3px 0 var(--ink); }
+.btn.danger { background: var(--white); color: #A51D15; }
+.btn[disabled] { opacity: 0.55; cursor: default; }
+
+.rem { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.rem li { display: grid; gap: 2px; padding-bottom: 8px; border-bottom: 2px solid var(--rule); }
+.rem li:last-child { border-bottom: 0; padding-bottom: 0; }
+.rem b { font-variant-numeric: tabular-nums; }
+.phead { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.phead h3 { background: var(--pc); border: 3px solid var(--ink); border-radius: 99px; padding: 4px 16px; }
+
+.sgroup { display: flex; flex-direction: column; gap: 10px; }
+.sgroup > h3 { font: 400 19px var(--display); margin-top: 6px; }
+.sgroup > h4 { font: 400 13px var(--display); letter-spacing: 0.05em; text-transform: uppercase; margin-top: 4px; }
+.srow { background: var(--white); border: 3px solid var(--ink); border-radius: 14px; padding: 10px 12px; display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: center; }
+.srow .sname { font-weight: 800; overflow-wrap: anywhere; }
+.srow small { display: block; font-weight: 400; color: var(--muted); font-size: 14px; }
+.srow .swhen { color: var(--muted); font-size: 14.5px; grid-column: 1 / -1; }
+.jobform { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 12px; padding-top: 10px; border-top: 2px solid var(--rule); }
+fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 14px; }
+legend { font-size: 14px; font-weight: 800; padding: 0; margin-bottom: 4px; }
+.check { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }
+.check input { width: 22px; height: 22px; accent-color: var(--ink); }
+
+.savebar { position: sticky; bottom: 12px; background: var(--ink); color: var(--yellow); border-radius: 16px; padding: 12px 14px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; font-weight: 800; }
+.savebar .btn { background: var(--yellow); color: var(--ink); border-color: var(--yellow); }
+.savebar .btn.ghost { background: transparent; color: var(--yellow); border-color: var(--yellow); box-shadow: none; }
+
+.toast { position: fixed; left: 16px; right: 16px; top: 12px; margin: 0 auto; max-width: 560px; background: var(--ink); color: var(--yellow); padding: 12px 16px; border-radius: 14px; font-weight: 600; font-size: 15.5px; z-index: 5; }
+.toast:empty { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .job, .tick { transition: transform 0.08s ease, background-color 0.12s ease; }
+}
+
+.sync { font-weight: 600; font-size: 13.5px; }
+.field input[readonly] { background: var(--butter); font-size: 14px; }
+.card .field { align-self: stretch; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>var FC_RAVEN={"w":946.6,"h":1011.2,"svg":"<svg viewBox=\"0 0 946.6 1011.2\" aria-hidden=\"true\"><path d=\"M12.5 905.4C14.3 901.4 16.4 897.6 18.9 893.9C19.5 893 20.2 892.1 21 891.3C32.5 879.5 47.3 871.4 63.5 867.9C64.8 867.8 66.1 867.8 67.4 867.9C81.2 865.4 97.7 863.6 112.5 861.8L135.7 858.8C143.1 857.4 167.2 840.7 210.7 786.8C216 780.3 220.5 775.1 224.2 770.6C237.5 754.8 238.2 753.4 238.2 745.6C236.7 725.9 233.3 706.4 228 687.4C226.1 678.7 224.2 670.2 222.6 662.4C58.4 580.4 0 459.2 49.7 303.4L59.4 220.2C68.7 128.7 111.2 56.1 176 21.2C202.7 7.2 232.4 0 262.5 0.2C292.7 0.3 322.3 7.9 348.9 22.2C442.4 9.7 509.1 28.7 547.2 77.4C549.3 80.1 550.6 83.2 551 86.5C551.5 89.8 551 93.1 549.7 96.2C548.5 99.3 546.5 102 543.8 104C541.2 106 538 107.2 534.7 107.6C527 108.6 519.6 109.3 512.5 110.1C485.6 112.3 458.9 117.2 433 124.7C394.4 135.8 356.1 173.3 364.9 205.2C365.9 209.1 365.6 213.3 364.1 217.1L373.2 222.2C374.6 223.1 375.9 224.1 377.1 225.2C379.3 227.5 381.6 229.6 384.1 231.6C436.8 273.1 485.8 319.1 530.6 369.1C552.9 394.1 583 426.6 614.9 460.3C683 532.8 760.1 614.9 796.7 670.3C799.6 674.8 800.5 680.2 799.2 685.4C797.9 690.5 794.4 694.8 789.7 697.3C779.3 702.4 767.6 704.5 756 703.4C763.1 712.1 771.1 721.4 779.4 731.3C863.5 831.3 933.9 917.2 943.7 956.3C946.6 965.5 946.1 975.5 942.2 984.3C938.2 993.1 931.3 1000.2 922.5 1004.2C911.9 1008.9 900.4 1011.2 888.9 1010.9C815.9 1010.9 718.8 935.9 706.4 925.9C697.6 919.1 688.6 911.7 679.5 903.9C679 907.6 677.3 911 674.7 913.7C672.1 916.7 668.5 918.7 664.6 919.4C660.7 920.2 656.6 919.7 653 917.9L619.4 901.1L617.7 900.2C602.3 890.3 587.7 879 574.2 866.6C550.7 845.2 525.2 826.2 498 809.8L478 817.9C454.6 839 432.9 861.9 413.1 886.4L411.7 888.1C422.9 903.3 431 918.4 425.1 936.1C423.7 940.4 420.7 944 416.8 946.3C412.8 948.6 408.2 949.4 403.7 948.5C399.3 947.6 395.3 945.2 392.5 941.6L390.6 939.1L388.2 935.8C381.8 941 373.7 943.5 365.5 942.9C364.5 943.1 363.4 943.1 362.4 942.9C337.4 939.3 286.1 933.7 260.9 932.8L263.5 928.2C263.8 927.7 264.1 927.2 264.4 926.7L303.7 842.9L353 783.2C357.2 778 358.3 770.9 355.9 764.7C353.6 758.4 348 753.9 341.4 752.9C334.8 751.8 328.1 754.4 323.9 759.6L273.9 821.1C272.9 822.3 272 823.6 271.4 825.1L231.7 910.4L218.4 933.2C213.9 932.5 209.8 930.1 207 926.4C203.6 927.4 200.1 928.1 196.5 928.4C193.1 928.9 189.6 928.9 186.2 928.4L175.5 928.4C172.4 930.5 168.8 931.6 165.1 931.6C161.4 931.6 157.8 930.5 154.7 928.4L138 930.4C129.7 931.6 121.2 932.7 113 933.1C109.1 933.3 105.3 932.3 102 930.3C98.7 928.3 96.1 925.3 94.5 921.8C89.8 922 85.1 922.6 80.5 923.6L75.2 925.1C70.8 926.5 66.2 927.4 61.5 927.9C55.4 928.6 49.3 927.8 43.6 925.6L39.7 928.3C35.2 931.1 29.8 931.8 24.7 930.4C19.6 928.9 15.4 925.3 13.1 920.6C10.8 915.9 10.6 910.4 12.5 905.4Z\" fill=\"#14141A\"/><path d=\"M275.7 111.2C280.6 109.9 284.8 106.6 287.2 102.2C289.6 97.7 290.2 92.5 288.7 87.7C287.3 82.8 283.9 78.8 279.4 76.5C274.9 74.1 269.7 73.7 264.9 75.3L224.7 87.8C219 89.6 214.5 94 212.6 99.7C210.7 105.4 211.6 111.6 215.1 116.5C218.5 121.4 224.1 124.4 230.1 124.4C232 124.4 233.8 124.2 235.6 123.7Z\" fill=\"#FFD23F\"/></svg>","body":{"s":[12.5,905.4],"segs":[[1.8,-4.0,3.9,-7.8,6.4,-11.5],[0.6,-0.9,1.3,-1.8,2.1,-2.6],[11.5,-11.8,26.3,-19.9,42.5,-23.4],[1.3,-0.1,2.6,-0.1,3.9,0.0],[13.8,-2.5,30.3,-4.3,45.1,-6.1],[23.2,-3.0],[7.4,-1.4,31.5,-18.1,75.0,-72.0],[5.3,-6.5,9.8,-11.7,13.5,-16.2],[13.3,-15.8,14.0,-17.2,14.0,-25.0],[-1.5,-19.7,-4.9,-39.2,-10.2,-58.2],[-1.9,-8.7,-3.8,-17.2,-5.4,-25.0],[-164.2,-82.0,-222.6,-203.2,-172.9,-359.0],[9.7,-83.2],[9.3,-91.5,51.8,-164.1,116.6,-199.0],[26.7,-14.0,56.4,-21.2,86.5,-21.0],[30.2,0.1,59.8,7.7,86.4,22.0],[93.5,-12.5,160.2,6.5,198.3,55.2],[2.1,2.7,3.4,5.8,3.8,9.1],[0.5,3.3,0.0,6.6,-1.3,9.7],[-1.2,3.1,-3.2,5.8,-5.9,7.8],[-2.6,2.0,-5.8,3.2,-9.1,3.6],[-7.7,1.0,-15.1,1.7,-22.2,2.5],[-26.9,2.2,-53.6,7.1,-79.5,14.6],[-38.6,11.1,-76.9,48.6,-68.1,80.5],[1.0,3.9,0.7,8.1,-0.8,11.9],[9.1,5.1],[1.4,0.9,2.7,1.9,3.9,3.0],[2.2,2.3,4.5,4.4,7.0,6.4],[52.7,41.5,101.7,87.5,146.5,137.5],[22.3,25.0,52.4,57.5,84.3,91.2],[68.1,72.5,145.2,154.6,181.8,210.0],[2.9,4.5,3.8,9.9,2.5,15.1],[-1.3,5.1,-4.8,9.4,-9.5,11.9],[-10.4,5.1,-22.1,7.2,-33.7,6.1],[7.1,8.7,15.1,18.0,23.4,27.9],[84.1,100.0,154.5,185.9,164.3,225.0],[2.9,9.2,2.4,19.2,-1.5,28.0],[-4.0,8.8,-10.9,15.9,-19.7,19.9],[-10.6,4.7,-22.1,7.0,-33.6,6.7],[-73.0,0.0,-170.1,-75.0,-182.5,-85.0],[-8.8,-6.8,-17.8,-14.2,-26.9,-22.0],[-0.5,3.7,-2.2,7.1,-4.8,9.8],[-2.6,3.0,-6.2,5.0,-10.1,5.7],[-3.9,0.8,-8.0,0.3,-11.6,-1.5],[-33.6,-16.8],[-1.7,-0.9],[-15.4,-9.9,-30.0,-21.2,-43.5,-33.6],[-23.5,-21.4,-49.0,-40.4,-76.2,-56.8],[-20.0,8.1],[-23.4,21.1,-45.1,44.0,-64.9,68.5],[-1.4,1.7],[11.2,15.2,19.3,30.3,13.4,48.0],[-1.4,4.3,-4.4,7.9,-8.3,10.2],[-4.0,2.3,-8.6,3.1,-13.1,2.2],[-4.4,-0.9,-8.4,-3.3,-11.2,-6.9],[-1.9,-2.5],[-2.4,-3.3],[-6.4,5.2,-14.5,7.7,-22.7,7.1],[-1.0,0.2,-2.1,0.2,-3.1,0.0],[-25.0,-3.6,-76.3,-9.2,-101.5,-10.1],[2.6,-4.6],[0.3,-0.5,0.6,-1.0,0.9,-1.5],[39.3,-83.8],[49.3,-59.7],[4.2,-5.2,5.3,-12.3,2.9,-18.5],[-2.3,-6.3,-7.9,-10.8,-14.5,-11.8],[-6.6,-1.1,-13.3,1.5,-17.5,6.7],[-50.0,61.5],[-1.0,1.2,-1.9,2.5,-2.5,4.0],[-39.7,85.3],[-13.3,22.8],[-4.5,-0.7,-8.6,-3.1,-11.4,-6.8],[-3.4,1.0,-6.9,1.7,-10.5,2.0],[-3.4,0.5,-6.9,0.5,-10.3,0.0],[-10.7,0.0],[-3.1,2.1,-6.7,3.2,-10.4,3.2],[-3.7,0.0,-7.3,-1.1,-10.4,-3.2],[-16.7,2.0],[-8.3,1.2,-16.8,2.3,-25.0,2.7],[-3.9,0.2,-7.7,-0.8,-11.0,-2.8],[-3.3,-2.0,-5.9,-5.0,-7.5,-8.5],[-4.7,0.2,-9.4,0.8,-14.0,1.8],[-5.3,1.5],[-4.4,1.4,-9.0,2.3,-13.7,2.8],[-6.1,0.7,-12.2,-0.1,-17.9,-2.3],[-3.9,2.7],[-4.5,2.8,-9.9,3.5,-15.0,2.1],[-5.1,-1.5,-9.3,-5.1,-11.6,-9.8],[-2.3,-4.7,-2.5,-10.2,-0.6,-15.2]]},"eyes":[{"s":[275.7,111.2],"segs":[[4.9,-1.3,9.1,-4.6,11.5,-9.0],[2.4,-4.5,3.0,-9.7,1.5,-14.5],[-1.4,-4.9,-4.8,-8.9,-9.3,-11.2],[-4.5,-2.4,-9.7,-2.8,-14.5,-1.2],[-40.2,12.5],[-5.7,1.8,-10.2,6.2,-12.1,11.9],[-1.9,5.7,-1.0,11.9,2.5,16.8],[3.4,4.9,9.0,7.9,15.0,7.9],[1.9,0.0,3.7,-0.2,5.5,-0.7]]}]};
+/* Family Chores: schedule logic. Pure functions, shared by the app, the charts and the tests. */
+var FC = (function () {
+  'use strict';
+
+  var DOW = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  var DOW3 = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  var MON3 = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var SLOTS = [
+    { id: 'morning', label: 'Morning' },
+    { id: 'afterschool', label: 'After school' },
+    { id: 'afterdinner', label: 'After dinner' },
+    { id: 'evening', label: 'Evening' },
+    { id: 'anytime', label: 'Any time today' }
+  ];
+  var SLOT_ORDER = { morning: 0, afterschool: 1, afterdinner: 2, evening: 3, anytime: 4 };
+
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function ymd(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function parseYmd(s) { var p = String(s).split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function dayNum(d) { return Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); }
+  function addDays(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+  function daysInMonth(y, m) { return new Date(y, m + 1, 0).getDate(); }
+  function nthOfMonth(d) { return Math.floor((d.getDate() - 1) / 7) + 1; }
+  function weekStart(d) { return addDays(d, -d.getDay()); }
+
+  function fmtTime(hhmm) {
+    var p = String(hhmm).split(':'), h = +p[0], m = +p[1];
+    var ap = h >= 12 ? 'PM' : 'AM';
+    var h12 = h % 12 === 0 ? 12 : h % 12;
+    return h12 + ':' + pad(m) + ' ' + ap;
+  }
+  function shiftTime(hhmm, mins) {
+    var p = String(hhmm).split(':'), t = (+p[0]) * 60 + (+p[1]) + mins;
+    t = ((t % 1440) + 1440) % 1440;
+    return pad(Math.floor(t / 60)) + ':' + pad(t % 60);
+  }
+
+  function isReset(d, st) { return d.getDay() === st.resetDay; }
+  /* Zone for a reset day: the 1st reset day of the month is zone 1, and so on. Past the last zone, null (seasonal job). */
+  function zoneIndex(d, st) {
+    if (!isReset(d, st)) return -1;
+    var n = nthOfMonth(d);
+    return n <= st.zones.length ? n - 1 : -1;
+  }
+
+  /* Is this job due on this date? Weekly jobs with no days are flexible ("sometime this week") and never due on a day. */
+  function dueOn(job, d, st) {
+    switch (job.cad) {
+      case 'daily': return true;
+      case 'weekly': return !!job.dows && job.dows.indexOf(d.getDay()) >= 0;
+      case 'zone': return isReset(d, st) && nthOfMonth(d) === job.week;
+      case 'every': {
+        var diff = dayNum(d) - dayNum(parseYmd(job.anchor));
+        return diff >= 0 && job.days > 0 && diff % job.days === 0;
+      }
+      case 'monthly': return d.getDate() === Math.min(job.dom, daysInMonth(d.getFullYear(), d.getMonth()));
+    }
+    return false;
+  }
+  function isFlex(job) { return job.cad === 'weekly' && (!job.dows || job.dows.length === 0); }
+  function has(job, pid) { return !pid || job.who.indexOf(pid) >= 0; }
+
+  function bySlot(a, b) { return (SLOT_ORDER[a.slot] || 0) - (SLOT_ORDER[b.slot] || 0); }
+
+  /* Everything one person (or everyone, pid null) has on a date. */
+  function dayPlan(pid, d, st) {
+    var timed = [], zone = [], flex = [];
+    st.jobs.forEach(function (j) {
+      if (!has(j, pid)) return;
+      if (isFlex(j)) { flex.push(j); return; }
+      if (!dueOn(j, d, st)) return;
+      if (j.cad === 'zone') zone.push(j); else timed.push(j);
+    });
+    timed.sort(bySlot);
+    var zi = zoneIndex(d, st);
+    return {
+      timed: timed, zone: zone, flex: flex,
+      reset: isReset(d, st),
+      zoneName: zi >= 0 ? st.zones[zi] : null
+    };
+  }
+
+  /* Keys for check-offs. Flexible weekly jobs are keyed by their week. */
+  function doneKey(job, pid, d) {
+    return (isFlex(job) ? 'W' + ymd(weekStart(d)) : ymd(d)) + '|' + job.id + '|' + pid;
+  }
+
+  function person(st, id) { for (var i = 0; i < st.people.length; i++) if (st.people[i].id === id) return st.people[i]; return null; }
+  function whoLabel(job, st) {
+    if (job.who.length === st.people.length) return 'Everyone';
+    return job.who.map(function (id) { var p = person(st, id); return p ? p.name : id; }).join(job.any ? ' or ' : ' + ');
+  }
+  /* Group order for charts and lists: each person's own jobs, then shared ones, then everyone's. */
+  function groupKey(job, st) {
+    var idx = st.people.map(function (p) { return p.id; }).indexOf(job.who[0]);
+    if (job.who.length === 1) return idx;
+    if (job.who.length === st.people.length) return 99;
+    return 50 + idx;
+  }
+
+  function daysLabel(dows) {
+    var s = dows.slice().sort(function (a, b) { return a - b; });
+    if (s.length === 7) return 'Every day';
+    if (s.join() === '1,2,3,4,5') return 'Weekdays';
+    if (s.length === 1) return 'Every ' + DOW[s[0]];
+    return 'Every ' + s.map(function (x) { return DOW3[x]; }).join(', ');
+  }
+  function whenLabel(job, st) {
+    switch (job.cad) {
+      case 'daily': return 'Every day';
+      case 'weekly': return isFlex(job) ? 'Sometime each week' : daysLabel(job.dows);
+      case 'zone': return 'Weekly reset, week ' + job.week + ' (' + (st.zones[job.week - 1] || 'zone') + ')';
+      case 'every': {
+        var a = parseYmd(job.anchor);
+        var n = job.days % 7 === 0 ? (job.days / 7 === 1 ? 'week' : (job.days / 7) + ' weeks') : job.days + ' days';
+        return 'Every ' + n + ', counted from ' + MON3[a.getMonth()] + ' ' + a.getDate();
+      }
+      case 'monthly': return 'Monthly, on the ' + ordinal(job.dom);
+    }
+    return '';
+  }
+  function ordinal(n) {
+    var s = ['th', 'st', 'nd', 'rd'], v = n % 100;
+    return n + (s[(v - 20) % 10] || s[v] || s[0]);
+  }
+
+  /* Phone reminders for one person: jobs that share a repeat rule and a time become one reminder. */
+  function reminders(pid, st) {
+    var map = {}, out = [];
+    function add(rule, sort, time, text) {
+      var k = rule + '|' + time;
+      if (!map[k]) { map[k] = { rule: rule, sort: sort, time: time, items: [] }; out.push(map[k]); }
+      map[k].items.push(text);
+    }
+    st.jobs.forEach(function (j) {
+      if (!has(j, pid) || j.cad === 'zone' || isFlex(j)) return;
+      var time = st.times[j.slot || 'anytime'] || '09:00';
+      var text = j.name + (j.any ? ' (you or ' + j.who.filter(function (x) { return x !== pid; }).map(function (x) { return person(st, x).name; }).join(' or ') + ')' : '');
+      if (j.cad === 'daily') add('Every day', 0, time, text);
+      else if (j.cad === 'weekly') add(daysLabel(j.dows), 10 + Math.min.apply(null, j.dows), time, text);
+      else add(whenLabel(j, st), 50, time, text);
+    });
+    add('Every ' + DOW[st.resetDay], 10 + st.resetDay, shiftTime(st.resetTime, -15), 'Weekly reset at ' + fmtTime(st.resetTime) + ': whole-house pickup, then 30 minutes in the zone');
+    out.sort(function (a, b) { return a.sort - b.sort || (a.time < b.time ? -1 : a.time > b.time ? 1 : 0); });
+    return out.map(function (r) { return { rule: r.rule, time: fmtTime(r.time), text: r.items.join('; ') }; });
+  }
+
+  /* All dated, non-daily occurrences in a month, for the "also this month" lists. */
+  function monthOccurrences(job, y, m, st) {
+    var out = [], n = daysInMonth(y, m);
+    for (var day = 1; day <= n; day++) { var d = new Date(y, m, day); if (dueOn(job, d, st)) out.push(d); }
+    return out;
+  }
+  function resetDates(y, m, st) {
+    var out = [], n = daysInMonth(y, m);
+    for (var day = 1; day <= n; day++) { var d = new Date(y, m, day); if (isReset(d, st)) out.push(d); }
+    return out;
+  }
+
+  return {
+    DOW: DOW, DOW3: DOW3, MONTHS: MONTHS, MON3: MON3, SLOTS: SLOTS,
+    ymd: ymd, parseYmd: parseYmd, addDays: addDays, daysInMonth: daysInMonth, nthOfMonth: nthOfMonth, weekStart: weekStart,
+    fmtTime: fmtTime, shiftTime: shiftTime, isReset: isReset, zoneIndex: zoneIndex, dueOn: dueOn, isFlex: isFlex, has: has,
+    dayPlan: dayPlan, doneKey: doneKey, person: person, whoLabel: whoLabel, groupKey: groupKey, daysLabel: daysLabel,
+    whenLabel: whenLabel, ordinal: ordinal, reminders: reminders, monthOccurrences: monthOccurrences, resetDates: resetDates, bySlot: bySlot
+  };
+})();
+if (typeof module !== 'undefined' && module.exports) module.exports = FC;
+
+/* Raven House: printable charts, drawn as vector PDF with jsPDF. Depends on FC (core.js); fonts come from FC_FONTS when present. */
+var FCCharts = (function (FC) {
+  'use strict';
+
+  var INK = [20, 20, 26], YELLOW = [255, 210, 63], PALE = [255, 236, 160], WHITE = [255, 255, 255], OFF = [224, 224, 222], MUTED = [70, 70, 80];
+  var PCOLS = [[255, 122, 89], [183, 156, 255], [95, 214, 181], [125, 181, 255]];
+  var ORDER = {};
+
+  function pc(pid) { return pid in ORDER ? PCOLS[ORDER[pid] % PCOLS.length] : YELLOW; }
+  function useFamily(st) { ORDER = {}; st.people.forEach(function (p, i) { ORDER[p.id] = i; }); }
+  function fill(doc, c) { doc.setFillColor(c[0], c[1], c[2]); }
+  function draw(doc, c) { doc.setDrawColor(c[0], c[1], c[2]); }
+  function ink(doc, c) { doc.setTextColor(c[0], c[1], c[2]); }
+  function setup(doc) {
+    var F = typeof FC_FONTS !== 'undefined' ? FC_FONTS : null;
+    if (F && F.bowlby && F.outfit && F.outfitBold) {
+      doc.addFileToVFS('bowlby.ttf', F.bowlby); doc.addFont('bowlby.ttf', 'Bowlby', 'normal');
+      doc.addFileToVFS('outfit.ttf', F.outfit); doc.addFont('outfit.ttf', 'Outfit', 'normal');
+      doc.addFileToVFS('outfitb.ttf', F.outfitBold); doc.addFont('outfitb.ttf', 'Outfit', 'bold');
+      doc.__fc = true;
+    }
+    doc.setLineJoin('round');
+    return doc;
+  }
+  /* kind: 'display' (Bowlby One), 'bold' or 'normal' (Outfit) */
+  function font(doc, kind, size) {
+    if (doc.__fc) { if (kind === 'display') doc.setFont('Bowlby', 'normal'); else doc.setFont('Outfit', kind === 'bold' ? 'bold' : 'normal'); }
+    else doc.setFont('helvetica', kind === 'normal' ? 'normal' : 'bold');
+    doc.setFontSize(size);
+  }
+  function fit(doc, text, maxW) {
+    if (doc.getTextWidth(text) <= maxW) return text;
+    var t = text;
+    while (t.length > 1 && doc.getTextWidth(t + '...') > maxW) t = t.slice(0, -1);
+    return t.replace(/[\s,;:]+$/, '') + '...';
+  }
+  /* The raven mark drawn h points tall with its top-left at x, y. Returns its width. */
+  function raven(doc, x, y, h) {
+    var R = typeof FC_RAVEN !== 'undefined' ? FC_RAVEN : null;
+    if (!R) return 0;
+    var k = h / R.h;
+    fill(doc, INK); doc.lines(R.body.segs, x + R.body.s[0] * k, y + R.body.s[1] * k, [k, k], 'F', true);
+    fill(doc, YELLOW);
+    R.eyes.forEach(function (e) { doc.lines(e.segs, x + e.s[0] * k, y + e.s[1] * k, [k, k], 'F', true); });
+    return R.w * k;
+  }
+  /* Name pill in the person's colour (two colours for a shared job, yellow for everyone). Returns its width. */
+  function tag(doc, job, st, x, y, h) {
+    var label = FC.whoLabel(job, st);
+    font(doc, 'bold', h * 0.6);
+    var w = doc.getTextWidth(label) + h * 0.95, r = h / 2;
+    var cols = job.who.length === st.people.length ? [YELLOW] : job.who.map(pc);
+    fill(doc, cols[0]); doc.roundedRect(x, y, w, h, r, r, 'F');
+    if (cols.length > 1) {
+      fill(doc, cols[1]); doc.roundedRect(x + w / 2, y, w / 2, h, r, r, 'F'); doc.rect(x + w / 2, y, Math.min(r, w / 4), h, 'F');
+    }
+    draw(doc, INK); doc.setLineWidth(0.9); doc.roundedRect(x, y, w, h, r, r, 'S');
+    ink(doc, INK); doc.text(label, x + w / 2, y + h * 0.71, { align: 'center' });
+    return w;
+  }
+  function box(doc, x, y, s) { fill(doc, WHITE); draw(doc, INK); doc.setLineWidth(1); doc.roundedRect(x, y, s, s, s * 0.18, s * 0.18, 'FD'); }
+  function title(doc, text, x, y) { font(doc, 'display', 11); ink(doc, INK); doc.text(text, x, y); }
+  function byGroup(st) {
+    return function (a, b) {
+      var g = FC.groupKey(a, st) - FC.groupKey(b, st);
+      if (g) return g;
+      var da = a.dows && a.dows.length ? a.dows[0] : 9, db = b.dows && b.dows.length ? b.dows[0] : 9;
+      da = da === 0 ? 7 : da; db = db === 0 ? 7 : db;
+      return (da - db) || FC.bySlot(a, b);
+    };
+  }
+  function byGroupSlot(st) { return function (a, b) { return (FC.groupKey(a, st) - FC.groupKey(b, st)) || FC.bySlot(a, b); }; }
+  function inGrid(job) { return job.cad === 'daily' || (job.cad === 'weekly' && job.dows && job.dows.length >= 3); }
+
+  /* ---------- Family wall chart, 11 x 17 landscape ---------- */
+  function familyChart(JsPDF, st, y, m) {
+    useFamily(st);
+    var doc = setup(new JsPDF({ orientation: 'landscape', unit: 'pt', format: [792, 1224] }));
+    var W = doc.internal.pageSize.getWidth(), H = doc.internal.pageSize.getHeight(), M = 30;
+    var n = FC.daysInMonth(y, m);
+    var resetName = FC.DOW[st.resetDay] + 's at ' + FC.fmtTime(st.resetTime);
+
+    /* header */
+    raven(doc, M + 2, 23, 58);
+    font(doc, 'display', 11); ink(doc, INK); doc.text('RAVEN HOUSE', M + 72, 43);
+    font(doc, 'display', 31); doc.text((FC.MONTHS[m] + ' ' + y).toUpperCase(), M + 72, 74);
+    var lx = W - M;
+    st.people.slice().reverse().forEach(function (p) {
+      font(doc, 'bold', 11);
+      var w = doc.getTextWidth(p.name) + 18;
+      tag(doc, { who: [p.id] }, st, lx - w, 30, 19);
+      lx -= w + 8;
+    });
+    font(doc, 'normal', 9.5); ink(doc, INK);
+    doc.text('Tick a box when the job is done. Yellow columns are weekly reset days (' + resetName + ').', W - M, 72, { align: 'right' });
+
+    /* daily grid */
+    var top = 90, LW = 300, gx = M + LW, cw = (W - M - gx) / n, hh = 30, whoW = 86;
+    var rows = st.jobs.filter(inGrid).sort(byGroupSlot(st));
+    var rh = Math.max(16, Math.min(24, 252 / Math.max(1, rows.length)));
+    var gridBottom = top + hh + rows.length * rh;
+    title(doc, 'EVERY DAY', M, top + 19);
+
+    var i, d, x;
+    for (i = 1; i <= n; i++) {
+      d = new Date(y, m, i); x = gx + (i - 1) * cw;
+      if (FC.isReset(d, st)) { fill(doc, YELLOW); doc.rect(x, top + 2, cw, hh - 2, 'F'); }
+      font(doc, 'normal', 7); ink(doc, INK); doc.text(FC.DOW3[d.getDay()].charAt(0), x + cw / 2, top + 11, { align: 'center' });
+      font(doc, 'bold', 10.5); doc.text(String(i), x + cw / 2, top + 24, { align: 'center' });
+    }
+    rows.forEach(function (job, r) {
+      var y0 = top + hh + r * rh, th = Math.min(15, rh - 5);
+      tag(doc, job, st, M + 1, y0 + (rh - th) / 2, th);
+      font(doc, 'normal', 10.5); ink(doc, INK); doc.text(fit(doc, job.name, LW - whoW - 12), M + whoW + 6, y0 + rh / 2 + 3.6);
+      for (var k = 1; k <= n; k++) {
+        var dd = new Date(y, m, k), xx = gx + (k - 1) * cw, due = FC.dueOn(job, dd, st);
+        fill(doc, due ? (FC.isReset(dd, st) ? PALE : WHITE) : OFF);
+        draw(doc, INK); doc.setLineWidth(0.6);
+        doc.rect(xx, y0, cw, rh, 'FD');
+      }
+      var next = rows[r + 1];
+      var heavy = !next || FC.groupKey(next, st) !== FC.groupKey(job, st);
+      draw(doc, INK); doc.setLineWidth(heavy ? 1.7 : 0.4);
+      doc.line(M, y0 + rh, heavy ? W - M : gx, y0 + rh);
+    });
+    draw(doc, INK); doc.setLineWidth(1.8);
+    doc.line(M, top + hh, W - M, top + hh);
+    for (i = 2; i <= n; i++) {
+      d = new Date(y, m, i);
+      if (d.getDay() === 0) { x = gx + (i - 1) * cw; doc.line(x, top + 4, x, gridBottom); }
+    }
+    doc.line(gx, top + hh, gx, gridBottom);
+    doc.line(W - M, top + hh, W - M, gridBottom);
+
+    /* lower area */
+    var y1 = gridBottom + 28, bottom = H - M;
+    var ax = M, bx = M + 572, bw = 372, cx = M + 968, cwid = W - M - cx;
+
+    /* weekly jobs */
+    title(doc, 'EVERY WEEK', ax, y1);
+    var weekly = st.jobs.filter(function (j) { return j.cad === 'weekly' && !inGrid(j); }).sort(byGroup(st));
+    var resets = FC.resetDates(y, m, st);
+    var wr = Math.min(19.5, (bottom - y1 - 10) / Math.max(1, weekly.length));
+    var nameW = 220, dayX = ax + whoW + 6 + nameW + 6, boxX = dayX + 40, maxBoxW = 150;
+    weekly.forEach(function (job, r) {
+      var y0 = y1 + 9 + r * wr, base = y0 + wr / 2 + 3.2, th = Math.min(14, wr - 5);
+      tag(doc, job, st, ax + 1, y0 + (wr - th) / 2, th);
+      font(doc, 'normal', 10); ink(doc, INK); doc.text(fit(doc, job.name, nameW), ax + whoW + 6, base);
+      var flex = FC.isFlex(job);
+      font(doc, 'bold', 9); doc.text(flex ? 'any day' : job.dows.map(function (w) { return FC.DOW3[w]; }).join('/'), dayX, base);
+      var occ = flex ? resets : FC.monthOccurrences(job, y, m, st);
+      var bwid = Math.min(30, maxBoxW / Math.max(1, occ.length));
+      occ.forEach(function (od, k) {
+        var x0 = boxX + k * bwid;
+        fill(doc, WHITE); draw(doc, INK); doc.setLineWidth(0.8);
+        doc.roundedRect(x0, y0 + 2, bwid - 4, wr - 4, 2, 2, 'FD');
+        font(doc, 'normal', 6.5); ink(doc, MUTED);
+        doc.text(flex ? 'wk' + (k + 1) : String(od.getDate()), x0 + 2.5, y0 + 9.5);
+      });
+      var next = weekly[r + 1];
+      var heavy = next && FC.groupKey(next, st) !== FC.groupKey(job, st);
+      draw(doc, INK); doc.setLineWidth(heavy ? 1.4 : 0.3);
+      doc.line(ax, y0 + wr, boxX + maxBoxW, y0 + wr);
+    });
+
+    /* weekly reset and zones */
+    title(doc, 'WEEKLY RESET', bx, y1);
+    font(doc, 'normal', 9); ink(doc, INK);
+    doc.text(resetName + '. Whole-house pickup, then 30 timed minutes in the zone.', bx, y1 + 13);
+    doc.text('A missed week is skipped. The zone comes around again next month.', bx, y1 + 24);
+    var blocks = resets.map(function (rd) {
+      var zi = FC.zoneIndex(rd, st);
+      var jobs = zi >= 0 ? st.jobs.filter(function (j) { return j.cad === 'zone' && j.week === zi + 1; }).sort(byGroup(st)) : [];
+      return { date: rd, zone: zi >= 0 ? st.zones[zi] : null, jobs: jobs };
+    });
+    var lineCount = blocks.reduce(function (a, b) { return a + Math.max(1, b.jobs.length) + 1.7; }, 0);
+    var lh = Math.min(15, (bottom - (y1 + 34)) / lineCount);
+    var by = y1 + 34;
+    blocks.forEach(function (b) {
+      fill(doc, INK); doc.roundedRect(bx, by, bw, lh + 2, 4, 4, 'F');
+      font(doc, 'display', Math.min(10.5, lh * 0.7)); ink(doc, YELLOW);
+      doc.text((FC.DOW3[b.date.getDay()] + ' ' + b.date.getDate() + '   ' + (b.zone || 'Fifth week')).toUpperCase(), bx + 7, by + lh * 0.8);
+      by += lh + 4;
+      var fs = Math.min(9.5, lh * 0.68), bs = Math.min(8.5, lh * 0.62), th = Math.min(12, lh * 0.84);
+      if (!b.jobs.length) {
+        box(doc, bx + 5, by + (lh - bs) / 2, bs);
+        font(doc, 'normal', fs); ink(doc, INK); doc.text(fit(doc, st.seasonal, bw - 24), bx + 19, by + lh * 0.72);
+        by += lh;
+      }
+      b.jobs.forEach(function (job) {
+        box(doc, bx + 5, by + (lh - bs) / 2, bs);
+        var tw = tag(doc, job, st, bx + 19, by + (lh - th) / 2, th);
+        font(doc, 'normal', fs); ink(doc, INK);
+        doc.text(fit(doc, job.name, bw - 30 - tw), bx + 25 + tw, by + lh * 0.72);
+        by += lh;
+      });
+      by += lh * 0.45;
+    });
+
+    /* habits */
+    title(doc, 'AS IT COMES UP', cx, y1);
+    var hy = y1 + 15;
+    st.habits.forEach(function (hb) {
+      font(doc, 'bold', 9); ink(doc, INK); doc.text(hb.when, cx, hy); hy += 11;
+      font(doc, 'normal', 9); ink(doc, MUTED);
+      doc.splitTextToSize(hb.what, cwid).forEach(function (ln) { doc.text(ln, cx, hy); hy += 11; });
+      hy += 4;
+    });
+
+    /* dated jobs */
+    hy += 10;
+    title(doc, 'ALSO THIS MONTH', cx, hy); hy += 16;
+    var dated = [];
+    st.jobs.forEach(function (j) {
+      if (j.cad !== 'every' && j.cad !== 'monthly') return;
+      FC.monthOccurrences(j, y, m, st).forEach(function (od) { dated.push({ d: od, job: j }); });
+    });
+    dated.sort(function (a, b) { return a.d - b.d; });
+    dated.forEach(function (it) {
+      if (hy > bottom - 22) return;
+      box(doc, cx, hy - 8, 8.5);
+      font(doc, 'bold', 9); ink(doc, INK);
+      var dl = FC.DOW3[it.d.getDay()] + ' ' + it.d.getDate();
+      doc.text(dl, cx + 14, hy);
+      tag(doc, it.job, st, cx + 14 + doc.getTextWidth(dl) + 6, hy - 9, 12);
+      hy += 12;
+      font(doc, 'normal', 9); ink(doc, INK);
+      doc.splitTextToSize(it.job.name, cwid - 14).forEach(function (ln) { doc.text(ln, cx + 14, hy); hy += 11; });
+      hy += 5;
+    });
+    return doc;
+  }
+
+  /* ---------- One person's calendar chart ---------- */
+  function personalChart(JsPDF, st, pid, y, m, size) {
+    useFamily(st);
+    var dims = size === 'letter' ? [612, 792] : [792, 1224];
+    var doc = setup(new JsPDF({ orientation: 'landscape', unit: 'pt', format: dims }));
+    var W = doc.internal.pageSize.getWidth(), H = doc.internal.pageSize.getHeight();
+    var s = W / 1224, M = Math.max(24, 30 * s);
+    var p = FC.person(st, pid), c = pc(pid);
+    var isKid = !!p.kid;
+
+    /* header: raven, name in a pill of the person's colour, month at right */
+    raven(doc, M + 2 * s, M - 9 * s, 54 * s);
+    var name = (p.name + "'s chores").toUpperCase();
+    font(doc, 'display', 27 * s);
+    var tw = doc.getTextWidth(name) + 30 * s, tx = M + 70 * s, ty = M - 2 * s, thh = 42 * s;
+    fill(doc, c); draw(doc, INK); doc.setLineWidth(2 * s);
+    doc.roundedRect(tx, ty, tw, thh, thh / 2, thh / 2, 'FD');
+    ink(doc, INK); doc.text(name, tx + tw / 2, ty + thh * 0.72, { align: 'center' });
+    font(doc, 'display', 19 * s); doc.text((FC.MONTHS[m] + ' ' + y).toUpperCase(), W - M, M + 20 * s, { align: 'right' });
+    font(doc, 'normal', 10 * s);
+    doc.text('Tick the box when the job is done. Yellow days are reset days.', W - M, M + 35 * s, { align: 'right' });
+
+    var habits = st.habits.filter(function (hb) { return !(isKid && hb.adults); });
+    var gridTop = M + 50 * s, dowH = 18 * s, bottomH = 58 * s, gridBottom = H - M - bottomH;
+    var n = FC.daysInMonth(y, m), offset = new Date(y, m, 1).getDay(), weeks = Math.ceil((offset + n) / 7);
+    var cw = (W - 2 * M) / 7, ch = (gridBottom - gridTop - dowH) / weeks;
+
+    var headH = 19 * s, padX = 5 * s;
+    var plans = [], day;
+    for (day = 1; day <= n; day++) {
+      var d = new Date(y, m, day), plan = FC.dayPlan(pid, d, st);
+      var items = plan.timed.map(function (j) { return { t: j.name }; });
+      if (plan.reset) {
+        items.push({ t: 'Whole-house pickup', rule: true });
+        plan.zone.forEach(function (j) { items.push({ t: j.name }); });
+        if (!plan.zoneName) items.push({ t: 'Seasonal job' });
+      }
+      plans.push({ d: d, items: items, reset: plan.reset, zone: plan.zoneName });
+    }
+    var fs, lh, bs, tries = [12, 11.5, 11, 10.5, 10, 9.5, 9, 8.5, 8, 7.5, 7, 6.5, 6];
+    for (var ti = 0; ti < tries.length; ti++) {
+      fs = Math.max(6, tries[ti] * s); lh = fs * 1.36; bs = fs * 0.82;
+      font(doc, 'normal', fs);
+      var worst = 0;
+      plans.forEach(function (pl) {
+        var used = 0;
+        pl.items.forEach(function (it) {
+          it.lines = doc.splitTextToSize(it.t, cw - bs - padX * 3.2);
+          used += it.lines.length * lh + (it.rule ? 4 * s : 0);
+        });
+        if (used > worst) worst = used;
+      });
+      if (worst <= ch - headH - 4 * s) break;
+    }
+
+    for (var w = 0; w < 7; w++) {
+      font(doc, 'bold', 10 * s); ink(doc, INK);
+      doc.text(FC.DOW[w].toUpperCase(), M + w * cw + padX, gridTop + 12 * s, { charSpace: 0.6 * s });
+    }
+    for (var cell = 0; cell < weeks * 7; cell++) {
+      var cx0 = M + (cell % 7) * cw, cy0 = gridTop + dowH + Math.floor(cell / 7) * ch;
+      var pl = plans[cell - offset];
+      fill(doc, pl ? (pl.reset ? PALE : WHITE) : OFF);
+      draw(doc, INK); doc.setLineWidth(1);
+      doc.rect(cx0, cy0, cw, ch, 'FD');
+      if (!pl) continue;
+      font(doc, 'bold', 13 * s); ink(doc, INK); doc.text(String(pl.d.getDate()), cx0 + padX, cy0 + 14 * s);
+      if (pl.reset) {
+        font(doc, 'bold', 8.5 * s);
+        doc.text(fit(doc, ('Reset: ' + (pl.zone || 'fifth week')).toUpperCase(), cw - 30 * s), cx0 + cw - padX, cy0 + 13 * s, { align: 'right' });
+      }
+      var ly = cy0 + headH;
+      pl.items.forEach(function (it) {
+        if (it.rule) {
+          draw(doc, INK); doc.setLineWidth(1);
+          doc.line(cx0 + padX, ly + 1.5 * s, cx0 + cw - padX, ly + 1.5 * s);
+          ly += 4 * s;
+        }
+        box(doc, cx0 + padX, ly + (lh - bs) / 2, bs);
+        font(doc, 'normal', fs); ink(doc, INK);
+        it.lines.forEach(function (ln, k) { doc.text(ln, cx0 + padX + bs + padX, ly + k * lh + lh * 0.74); });
+        ly += it.lines.length * lh;
+      });
+    }
+    draw(doc, INK); doc.setLineWidth(2 * s);
+    doc.rect(M, gridTop + dowH, 7 * cw, weeks * ch, 'S');
+
+    var hy0 = gridBottom + 17 * s, colW = (W - 2 * M) / habits.length;
+    habits.forEach(function (hb, k) {
+      var hx = M + k * colW, yy = hy0;
+      font(doc, 'display', 10 * s); ink(doc, INK); doc.text(hb.when.toUpperCase(), hx, yy); yy += 13 * s;
+      font(doc, 'normal', 10 * s);
+      doc.splitTextToSize(hb.what, colW - 18 * s).slice(0, 3).forEach(function (ln) { doc.text(ln, hx, yy); yy += 12 * s; });
+    });
+    return doc;
+  }
+
+  return { family: familyChart, personal: personalChart };
+})(typeof FC !== 'undefined' ? FC : require('./core.js'));
+if (typeof module !== 'undefined' && module.exports) module.exports = FCCharts;
+
+/* Raven House: the standalone app. Depends on FC_RAVEN, FC (core.js) and FCCharts (charts.js).
+   The schedule and everyone's ticks live in the family's Google Sheet; this page keeps a copy on the device and syncs. */
+(function () {
+  'use strict';
+
+  var $app = document.getElementById('app'), $toast = document.getElementById('toast');
+  var VIEWS = ['today', 'week', 'charts', 'reminders', 'schedule'];
+  var VIEW_NAMES = { today: 'Today', week: 'Week', charts: 'Charts', reminders: 'Reminders', schedule: 'Schedule' };
+  var RAVEN = FC_RAVEN.svg;
+  var JSPDF_URL = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+  var POLL_MS = 25000;
+
+  var store = {
+    get: function (k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* the device copy is a convenience */ } },
+    del: function (k) { try { localStorage.removeItem(k); } catch (e) { /* same */ } }
+  };
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function midnight() { var n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); }
+
+  /* ---------- what this device remembers ---------- */
+  var cfg = store.get('rh.cfg');          /* { u: web app URL, p: family code } */
+  var st = store.get('rh.state');         /* the schedule */
+  var rev = store.get('rh.rev') || 0;
+  var cursor = store.get('rh.cursor') || 0;
+  var done = store.get('rh.done') || {};
+  var pending = store.get('rh.pending') || [];   /* ticks not yet sent */
+  var inflight = [];
+  var sync = { busy: false, ok: null, at: null, err: '' };
+  var today = midnight();
+  var ui = {
+    me: store.get('rh.me') || 'all', view: 'today', date: today,
+    cm: today.getDate() >= 24 ? new Date(today.getFullYear(), today.getMonth() + 1, 1) : new Date(today.getFullYear(), today.getMonth(), 1),
+    cp: null, cs: 'tabloid', draft: null, editing: null, busy: false, su: { l: '', u: '', p: '', err: '' }
+  };
+
+  function encodeToken(c) {
+    return btoa(unescape(encodeURIComponent(JSON.stringify(c)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  function okUrl(u) { return /^https:\/\/|^http:\/\/(localhost|127\.0\.0\.1)[:\/]/.test(String(u || '')); }
+  function decodeToken(t) {
+    try {
+      var s = t.replace(/-/g, '+').replace(/_/g, '/');
+      while (s.length % 4) s += '=';
+      var c = JSON.parse(decodeURIComponent(escape(atob(s))));
+      return c && okUrl(c.u) && c.p ? { u: String(c.u), p: String(c.p) } : null;
+    } catch (e) { return null; }
+  }
+  function forget() {
+    st = null; rev = 0; cursor = 0; done = {}; pending = []; inflight = [];
+    ['rh.state', 'rh.rev', 'rh.cursor', 'rh.done', 'rh.pending'].forEach(store.del);
+  }
+  function readHash() {
+    var h = (location.hash || '').replace(/^#/, '');
+    if (h.indexOf('setup=') === 0) {
+      var c = decodeToken(h.slice(6));
+      if (c) { cfg = c; store.set('rh.cfg', cfg); forget(); sync.ok = null; }
+      try { history.replaceState(null, '', location.pathname + location.search + '#today'); } catch (e) { location.hash = 'today'; }
+      return 'today';
+    }
+    return VIEWS.indexOf(h) >= 0 ? h : 'today';
+  }
+  /* Each person's colour comes from their place in the family list. */
+  function paint() {
+    var el = document.getElementById('pcolors');
+    if (!el) { el = document.createElement('style'); el.id = 'pcolors'; document.head.appendChild(el); }
+    el.textContent = st.people.map(function (p, i) {
+      return /^[a-z0-9_-]+$/i.test(p.id) ? '[data-p="' + p.id + '"]{--pc:var(--c' + (i % 4) + ')}' : '';
+    }).join('');
+  }
+  function fixMe() {
+    if (!st) return;
+    paint();
+    if (ui.me !== 'all' && !FC.person(st, ui.me)) ui.me = 'all';
+    if (!ui.cp || !FC.person(st, ui.cp)) ui.cp = st.people[0].id;
+  }
+  function prune() {
+    var cutoff = FC.ymd(FC.addDays(today, -62));
+    Object.keys(done).forEach(function (k) {
+      var day = k.charAt(0) === 'W' ? k.slice(1, 11) : k.slice(0, 10);
+      if (day < cutoff) delete done[k];
+    });
+  }
+
+  var toastTimer = null;
+  function toast(msg) {
+    $toast.textContent = msg;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { $toast.textContent = ''; }, 7000);
+  }
+
+  /* ---------- talking to the sheet ---------- */
+  function api(body, conf) {
+    var c = conf || cfg;
+    body.p = c.p;
+    return fetch(c.u, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body), redirect: 'follow' })
+      .then(function (r) { return r.text(); })
+      .then(function (t) { try { return JSON.parse(t); } catch (e) { return { ok: false, error: 'not_json' }; } });
+  }
+  /* Takes a sync answer into the device copy. Returns true when something visible changed. */
+  function absorb(res) {
+    var changed = false;
+    if (res.state && !ui.draft) { st = res.state; rev = res.rev; store.set('rh.state', st); store.set('rh.rev', rev); fixMe(); changed = true; }
+    if (res.fresh) { done = {}; changed = true; }
+    (res.events || []).forEach(function (ev) {
+      var on = !!done[ev[0]];
+      if (ev[1] && !on) { done[ev[0]] = 1; changed = true; }
+      else if (!ev[1] && on) { delete done[ev[0]]; changed = true; }
+    });
+    /* ticks made here and not yet sent win over what the sheet says */
+    pending.forEach(function (t) { if (t.val) done[t.key] = 1; else delete done[t.key]; });
+    cursor = res.cursor || 0;
+    prune();
+    store.set('rh.done', done); store.set('rh.cursor', cursor);
+    return changed;
+  }
+  function syncNow() {
+    if (!cfg || sync.busy) return Promise.resolve();
+    sync.busy = true;
+    inflight = pending; pending = [];
+    var body = inflight.length ? { a: 'tick', ticks: inflight, by: ui.me } : { a: 'sync' };
+    body.rev = st ? rev : 0; body.cursor = cursor;
+    function failed(err) {
+      /* put unsent ticks back, oldest first, keeping the latest tick for each job */
+      var seen = {}, merged = [];
+      inflight.concat(pending).reverse().forEach(function (t) { if (!seen[t.key]) { seen[t.key] = 1; merged.unshift(t); } });
+      pending = merged; inflight = []; store.set('rh.pending', pending);
+      sync.busy = false;
+      var was = sync.ok; sync.ok = false; sync.err = err;
+      if (was !== false || err === 'code') softRender(); else statusLine();
+    }
+    return api(body).then(function (res) {
+      if (!res || !res.ok) { failed((res && res.error) || 'server'); return null; }
+      inflight = []; store.set('rh.pending', pending);
+      sync.busy = false;
+      var changed = absorb(res), was = sync.ok;
+      sync.ok = true; sync.at = new Date(); sync.err = '';
+      if (changed || was !== true) softRender(); else statusLine();
+      return pending.length ? syncNow() : null;
+    }, function () { failed('offline'); });
+  }
+  function statusText() {
+    if (sync.ok === true) return 'In sync' + (pending.length ? ', ' + pending.length + ' to send' : '') + ' · ' + FC.fmtTime(('0' + sync.at.getHours()).slice(-2) + ':' + ('0' + sync.at.getMinutes()).slice(-2));
+    if (sync.ok === false) {
+      if (sync.err === 'code') return 'The family code no longer matches. Open the family link again.';
+      if (sync.err === 'offline') return 'Offline. Ticks will send when the connection is back.';
+      return 'The sheet did not answer. Trying again shortly.';
+    }
+    return 'Connecting…';
+  }
+  function statusLine() { var el = document.getElementById('syncline'); if (el) el.textContent = statusText(); }
+  /* Re-draw unless someone is typing in a field; then only the status line changes. */
+  function softRender() {
+    var a = document.activeElement;
+    if (a && /^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName)) { statusLine(); return; }
+    render();
+  }
+
+  function cur() { return ui.draft || st; }
+  function longDate(d) { return FC.DOW[d.getDay()] + ', ' + FC.MONTHS[d.getMonth()] + ' ' + d.getDate(); }
+  function shortDate(d) { return FC.DOW3[d.getDay()] + ', ' + FC.MON3[d.getMonth()] + ' ' + d.getDate(); }
+  function rel(d) {
+    var n = Math.round((d - today) / 864e5);
+    return n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : n === -1 ? 'Yesterday' : '';
+  }
+  function chips(job, s) {
+    if (job.who.length === s.people.length) return '<span class="chip" data-p="all">Everyone</span>';
+    return job.who.map(function (id) {
+      var p = FC.person(s, id);
+      return '<span class="chip" data-p="' + esc(id) + '">' + esc(p ? p.name : id) + '</span>';
+    }).join(job.any && job.who.length > 1 ? '<span class="none">or</span> ' : '');
+  }
+
+  /* ---------- Today ---------- */
+  function meta(job, pid) {
+    var bits = [];
+    if (job.who.length > 1 && job.who.length < st.people.length) {
+      var others = job.who.filter(function (x) { return x !== pid; }).map(function (x) { return FC.person(st, x).name; });
+      bits.push(job.any ? 'You or ' + others.join(' or ') + '.' : 'With ' + others.join(' and ') + '.');
+    }
+    if (job.note) bits.push(job.note);
+    return bits.join(' ');
+  }
+  function rowHtml(key, label, metaText, pid) {
+    return '<button type="button" class="job" role="checkbox" aria-checked="' + (done[key] ? 'true' : 'false') + '" data-key="' + esc(key) + '" data-p="' + esc(pid) + '">' +
+      '<span class="tick" aria-hidden="true"></span><span class="jt"><span class="jn">' + esc(label) + '</span>' +
+      (metaText ? '<span class="jm">' + esc(metaText) + '</span>' : '') + '</span></button>';
+  }
+  function personDay(pid, d) {
+    var plan = FC.dayPlan(pid, d, st), html = '', keys = [];
+    FC.SLOTS.forEach(function (sl) {
+      var js = plan.timed.filter(function (j) { return (j.slot || 'anytime') === sl.id; });
+      if (!js.length) return;
+      html += '<h3 class="slot">' + esc(sl.label) + '</h3>';
+      js.forEach(function (j) { var k = FC.doneKey(j, pid, d); keys.push(k); html += rowHtml(k, j.name, meta(j, pid), pid); });
+    });
+    if (plan.reset) {
+      var rk = FC.ymd(d) + '|reset|' + pid; keys.push(rk);
+      html += '<section class="reset" data-p="' + esc(pid) + '"><h3>Weekly reset <span>' + esc(FC.fmtTime(st.resetTime)) + '</span></h3>' +
+        '<p class="zone">' + (plan.zoneName ? 'Zone: ' + esc(plan.zoneName) : 'Fifth week') + '</p>' + rowHtml(rk, 'Whole-house pickup', '', pid);
+      if (plan.zoneName) {
+        plan.zone.forEach(function (j) { var k = FC.doneKey(j, pid, d); keys.push(k); html += rowHtml(k, j.name, meta(j, pid), pid); });
+        if (!plan.zone.length) html += '<p class="none">No zone job for you this week. Help where it is needed.</p>';
+      } else {
+        var sk = FC.ymd(d) + '|seasonal|' + pid; keys.push(sk);
+        html += rowHtml(sk, st.seasonal, '', pid);
+      }
+      html += '</section>';
+    }
+    if (plan.flex.length) {
+      html += '<h3 class="slot">Sometime this week</h3>';
+      plan.flex.forEach(function (j) { var k = FC.doneKey(j, pid, d); keys.push(k); html += rowHtml(k, j.name, meta(j, pid), pid); });
+    }
+    if (!keys.length) html = '<p class="none">Nothing scheduled.</p>';
+    var n = keys.filter(function (k) { return done[k]; }).length;
+    return { html: html, total: keys.length, done: n };
+  }
+  function habitsCard(pid) {
+    var kid = !!(pid && (FC.person(st, pid) || {}).kid);
+    var items = st.habits.filter(function (h) { return !(kid && h.adults); });
+    return '<section class="card habits"><h3>As it comes up</h3><dl>' + items.map(function (h) {
+      return '<div><dt>' + esc(h.when) + '</dt><dd>' + esc(h.what) + '</dd></div>';
+    }).join('') + '</dl></section>';
+  }
+  function viewToday() {
+    var d = ui.date, r = rel(d);
+    var html = '<div class="daybar"><button type="button" data-act="prev" aria-label="Previous day">&#8249;</button>' +
+      '<div class="dayname"><strong>' + esc(longDate(d)) + '</strong>' +
+      (r ? '<span>' + r + '</span>' : '<button type="button" class="linkish" data-act="goto-today">Back to today</button>') +
+      '</div><button type="button" data-act="next" aria-label="Next day">&#8250;</button></div>';
+    if (ui.me === 'all') {
+      html += '<div class="grid">' + st.people.map(function (p) {
+        var pd = personDay(p.id, d);
+        return '<section class="pcard" data-p="' + esc(p.id) + '"><h2>' + esc(p.name) + ' <span>' + pd.done + ' of ' + pd.total + ' done</span></h2>' +
+          '<div class="list">' + pd.html + '</div></section>';
+      }).join('') + '</div>' + habitsCard(null);
+    } else {
+      var pd = personDay(ui.me, d), pct = pd.total ? Math.round(100 * pd.done / pd.total) : 0;
+      html += '<div class="progress" data-p="' + esc(ui.me) + '"><span>' + pd.done + ' of ' + pd.total + ' done</span><div class="bar"><i style="width:' + pct + '%"></i></div></div>' +
+        '<div class="list">' + pd.html + '</div>' + habitsCard(ui.me);
+    }
+    return html;
+  }
+
+  /* ---------- Week ---------- */
+  function viewWeek() {
+    var pid = ui.me === 'all' ? null : ui.me, all = !pid;
+    function li(j) { return '<li>' + (all ? chips(j, st) : '') + '<span>' + esc(j.name) + '</span></li>'; }
+    var daily = st.jobs.filter(function (j) { return FC.has(j, pid) && j.cad === 'daily'; }).sort(FC.bySlot);
+    var html = '<section class="card"><h3>Every day</h3><ul class="plain">' + daily.map(li).join('') + '</ul></section>';
+    for (var i = 0; i < 7; i++) {
+      var d = FC.addDays(today, i), plan = FC.dayPlan(pid, d, st);
+      var items = plan.timed.filter(function (j) { return j.cad !== 'daily'; });
+      var body = '';
+      if (items.length) body += '<ul class="plain">' + items.map(li).join('') + '</ul>';
+      if (plan.reset) {
+        body += '<p><strong>Weekly reset, ' + esc(FC.fmtTime(st.resetTime)) + '.</strong> ' + (plan.zoneName ? 'Zone: ' + esc(plan.zoneName) + '.' : esc(st.seasonal) + '.') + '</p>';
+        if (plan.zone.length) body += '<ul class="plain sub">' + plan.zone.map(li).join('') + '</ul>';
+      }
+      if (!body) body = '<p class="none">Daily jobs only.</p>';
+      html += '<section class="card day"><h3>' + esc(longDate(d)) + (rel(d) ? ' <span>' + rel(d) + '</span>' : '') + '</h3>' + body + '</section>';
+    }
+    var flex = st.jobs.filter(function (j) { return FC.has(j, pid) && FC.isFlex(j); });
+    if (flex.length) html += '<section class="card"><h3>Sometime each week</h3><ul class="plain">' + flex.map(li).join('') + '</ul></section>';
+    return html;
+  }
+
+  /* ---------- Charts ---------- */
+  function viewCharts() {
+    var y = ui.cm.getFullYear(), m = ui.cm.getMonth();
+    var html = '<div class="stepper"><button type="button" data-act="cm-prev" aria-label="Previous month">&#8249;</button><strong>' +
+      esc(FC.MONTHS[m] + ' ' + y) + '</strong><button type="button" data-act="cm-next" aria-label="Next month">&#8250;</button></div>';
+    html += '<section class="card"><h3>Family wall chart</h3><p>One 11 &times; 17 inch page, landscape, with everyone&#39;s daily, weekly and reset jobs for ' +
+      esc(FC.MONTHS[m]) + ' and a box to tick for each.</p><div class="row"><button type="button" class="btn" data-act="dl-family">Get the PDF</button></div></section>';
+    html += '<section class="card"><h3>One person&#39;s calendar</h3><p>A month calendar with that person&#39;s jobs listed on each day, for a sheet on the wall.</p><div class="row">' +
+      '<label class="field" for="cp">Person<select id="cp" data-set="cp">' + st.people.map(function (p) {
+        return '<option value="' + esc(p.id) + '"' + (ui.cp === p.id ? ' selected' : '') + '>' + esc(p.name) + '</option>';
+      }).join('') + '</select></label>' +
+      '<label class="field" for="cs">Paper<select id="cs" data-set="cs"><option value="tabloid"' + (ui.cs === 'tabloid' ? ' selected' : '') + '>11 &times; 17</option><option value="letter"' +
+      (ui.cs === 'letter' ? ' selected' : '') + '>Letter</option></select></label>' +
+      '<button type="button" class="btn" data-act="dl-person">Get the PDF</button></div></section>';
+    var items = [];
+    FC.resetDates(y, m, st).forEach(function (d) {
+      var zi = FC.zoneIndex(d, st);
+      items.push({ d: d, html: '<span><strong>Weekly reset.</strong> ' + esc(zi >= 0 ? st.zones[zi] : st.seasonal) + '</span>' });
+    });
+    st.jobs.forEach(function (j) {
+      if (j.cad !== 'every' && j.cad !== 'monthly') return;
+      FC.monthOccurrences(j, y, m, st).forEach(function (d) { items.push({ d: d, html: chips(j, st) + '<span>' + esc(j.name) + '</span>' }); });
+    });
+    items.sort(function (a, b) { return a.d - b.d; });
+    html += '<section class="card"><h3>' + esc(FC.MONTHS[m]) + ' at a glance</h3><ul class="plain">' + items.map(function (it) {
+      return '<li><b>' + esc(shortDate(it.d)) + '</b> ' + it.html + '</li>';
+    }).join('') + '</ul></section>';
+    return html;
+  }
+  var libs = null;
+  function loadScript(src) {
+    return new Promise(function (res, rej) {
+      var s = document.createElement('script');
+      s.src = src; s.onload = function () { res(); }; s.onerror = function () { rej(new Error('load')); };
+      document.head.appendChild(s);
+    });
+  }
+  function chartLibs() {
+    if (!libs) libs = Promise.all([loadScript(JSPDF_URL), loadScript('fonts.js')]).catch(function (e) { libs = null; throw e; });
+    return libs;
+  }
+  function downloadChart(kind) {
+    toast('Drawing the chart…');
+    chartLibs().then(function () {
+      var J = window.jspdf.jsPDF, y = ui.cm.getFullYear(), m = ui.cm.getMonth(), stamp = y + '-' + (m < 9 ? '0' : '') + (m + 1);
+      var doc, name;
+      if (kind === 'family') { doc = FCCharts.family(J, st, y, m); name = 'raven-house-' + stamp + '.pdf'; }
+      else { doc = FCCharts.personal(J, st, ui.cp, y, m, ui.cs); name = ui.cp + '-chores-' + stamp + '.pdf'; }
+      doc.save(name);
+      toast('Made ' + name + '. Print it at 100% on the paper size you chose.');
+    }).catch(function () { toast('The chart tools did not load. Check the connection and try again.'); });
+  }
+
+  /* ---------- Reminders ---------- */
+  function reminderText(pid) {
+    return FC.reminders(pid, st).map(function (r) { return r.rule + ', ' + r.time + ': ' + r.text; }).join('\n');
+  }
+  function viewReminders() {
+    var who = ui.me === 'all' ? st.people : [FC.person(st, ui.me)];
+    var html = '<section class="card"><h3>Phone reminders</h3><p>This page cannot send notifications. Set these as repeating reminders in the Reminders or Clock app on each phone. The reminder is the nudge, and the ticking happens here.</p></section>';
+    who.forEach(function (p) {
+      html += '<section class="card" data-p="' + esc(p.id) + '"><div class="phead"><h3>' + esc(p.name) + '</h3>' +
+        '<button type="button" class="btn ghost" data-act="copy" data-who="' + esc(p.id) + '">Copy ' + esc(p.name) + '&#39;s list</button></div><ul class="rem">' +
+        FC.reminders(p.id, st).map(function (r) {
+          return '<li><b>' + esc(r.rule) + ' &middot; ' + esc(r.time) + '</b><span>' + esc(r.text) + '</span></li>';
+        }).join('') + '</ul></section>';
+    });
+    return html;
+  }
+
+  /* ---------- Schedule ---------- */
+  function slotName(id) { for (var i = 0; i < FC.SLOTS.length; i++) if (FC.SLOTS[i].id === id) return FC.SLOTS[i].label; return id; }
+  function jobForm(j, s) {
+    var id = 'f-' + j.id, kind = j.cad === 'weekly' && FC.isFlex(j) && j._flex !== false ? 'flex' : j.cad;
+    var h = '<div class="jobform" data-form="' + esc(j.id) + '">';
+    h += '<div class="row"><label class="field grow" for="' + id + '-name">Job<input id="' + id + '-name" data-f="name" value="' + esc(j.name) + '"></label>' +
+      '<label class="field grow" for="' + id + '-note">Note (optional)<input id="' + id + '-note" data-f="note" value="' + esc(j.note || '') + '"></label></div>';
+    h += '<fieldset><legend>Who</legend>' + s.people.map(function (p) {
+      return '<label class="check"><input type="checkbox" id="' + id + '-w-' + esc(p.id) + '" data-f="who" value="' + esc(p.id) + '"' + (j.who.indexOf(p.id) >= 0 ? ' checked' : '') + '>' + esc(p.name) + '</label>';
+    }).join('') + '<label class="check"><input type="checkbox" id="' + id + '-any" data-f="any"' + (j.any ? ' checked' : '') + '>Either one can do it</label></fieldset>';
+    h += '<div class="row"><label class="field" for="' + id + '-cad">How often<select id="' + id + '-cad" data-f="cad">' +
+      [['daily', 'Every day'], ['weekly', 'Certain days each week'], ['flex', 'Sometime each week'], ['zone', 'At the weekly reset'], ['every', 'Every so many days'], ['monthly', 'Once a month']].map(function (o) {
+        return '<option value="' + o[0] + '"' + (kind === o[0] ? ' selected' : '') + '>' + o[1] + '</option>';
+      }).join('') + '</select></label>';
+    if (kind === 'zone') {
+      h += '<label class="field" for="' + id + '-week">Which reset<select id="' + id + '-week" data-f="week">' + s.zones.map(function (z, i) {
+        return '<option value="' + (i + 1) + '"' + (j.week === i + 1 ? ' selected' : '') + '>Week ' + (i + 1) + ': ' + esc(z) + '</option>';
+      }).join('') + '</select></label>';
+    } else {
+      h += '<label class="field" for="' + id + '-slot">Time of day<select id="' + id + '-slot" data-f="slot">' + FC.SLOTS.map(function (sl) {
+        return '<option value="' + sl.id + '"' + ((j.slot || 'anytime') === sl.id ? ' selected' : '') + '>' + esc(sl.label) + '</option>';
+      }).join('') + '</select></label>';
+    }
+    if (kind === 'every') {
+      h += '<label class="field" for="' + id + '-days">Every how many days<input id="' + id + '-days" type="number" min="1" max="365" data-f="days" value="' + esc(j.days || 14) + '"></label>' +
+        '<label class="field" for="' + id + '-anchor">Counting from<input id="' + id + '-anchor" type="date" data-f="anchor" value="' + esc(j.anchor || FC.ymd(today)) + '"></label>';
+    }
+    if (kind === 'monthly') {
+      h += '<label class="field" for="' + id + '-dom">Day of the month<input id="' + id + '-dom" type="number" min="1" max="31" data-f="dom" value="' + esc(j.dom || 1) + '"></label>';
+    }
+    h += '</div>';
+    if (kind === 'weekly') {
+      h += '<fieldset><legend>Days</legend>' + FC.DOW3.map(function (n, i) {
+        return '<label class="check"><input type="checkbox" id="' + id + '-d-' + i + '" data-f="dows" value="' + i + '"' + ((j.dows || []).indexOf(i) >= 0 ? ' checked' : '') + '>' + n + '</label>';
+      }).join('') + '</fieldset>';
+    }
+    h += '<div class="row"><button type="button" class="btn" data-act="close-edit">Done</button><button type="button" class="btn danger" data-act="del-job" data-id="' + esc(j.id) + '">Delete this job</button></div></div>';
+    return h;
+  }
+  function srow(j, s) {
+    var editing = ui.draft && ui.editing === j.id;
+    return '<div class="srow"><div class="sname">' + esc(j.name) + (j.note ? '<small>' + esc(j.note) + '</small>' : '') + '</div>' +
+      (ui.draft ? '<button type="button" class="btn ghost" data-act="edit-job" data-id="' + esc(j.id) + '"' + (editing ? ' disabled' : '') + '>Edit</button>' : '<span></span>') +
+      '<div class="swhen">' + chips(j, s) + ' ' + esc(FC.whenLabel(j, s)) + (j.cad !== 'zone' && j.slot && j.slot !== 'anytime' ? ', ' + esc(slotName(j.slot).toLowerCase()) : '') + '</div>' +
+      (editing ? jobForm(j, s) : '') + '</div>';
+  }
+  function familyLink() { return location.origin + location.pathname + '#setup=' + encodeToken(cfg); }
+  function viewSchedule() {
+    var s = cur(), html = '';
+    function order(a, b) { return (FC.groupKey(a, s) - FC.groupKey(b, s)) || FC.bySlot(a, b); }
+    if (ui.draft) {
+      html += '<section class="card"><h3>Editing the schedule</h3><p>Change who does a job or when, then save. Every device picks up the new schedule within a minute, and the charts and reminder lists follow it.</p>' +
+        '<div class="row"><button type="button" class="btn ghost" data-act="add-job">Add a job</button></div>' +
+        '<div class="row"><label class="field" for="set-rd">Reset day<select id="set-rd" data-set="resetDay">' + FC.DOW.map(function (n, i) {
+          return '<option value="' + i + '"' + (s.resetDay === i ? ' selected' : '') + '>' + n + '</option>';
+        }).join('') + '</select></label><label class="field" for="set-rt">Reset time<input id="set-rt" type="time" data-set="resetTime" value="' + esc(s.resetTime) + '"></label></div>' +
+        '<div class="row">' + FC.SLOTS.map(function (sl) {
+          return '<label class="field" for="set-t-' + sl.id + '">' + esc(sl.id === 'anytime' ? 'Any time (reminder)' : sl.label) + '<input id="set-t-' + sl.id + '" type="time" data-time="' + sl.id + '" value="' + esc(s.times[sl.id]) + '"></label>';
+        }).join('') + '</div></section>';
+    } else {
+      html += '<section class="card"><h3>Who does what</h3><p>Jobs stay with a person for a month, then trade. The reset is ' + esc(FC.DOW[s.resetDay]) + 's at ' + esc(FC.fmtTime(s.resetTime)) +
+        '.</p><div class="row"><button type="button" class="btn ghost" data-act="start-edit">Edit the schedule</button></div></section>';
+    }
+    var daily = s.jobs.filter(function (j) { return j.cad === 'daily'; }).sort(order);
+    var weekly = s.jobs.filter(function (j) { return j.cad === 'weekly'; }).sort(order);
+    var other = s.jobs.filter(function (j) { return j.cad === 'every' || j.cad === 'monthly'; }).sort(order);
+    html += '<div class="sgroup"><h3>Every day</h3>' + daily.map(function (j) { return srow(j, s); }).join('') + '</div>';
+    html += '<div class="sgroup"><h3>Every week</h3>' + weekly.map(function (j) { return srow(j, s); }).join('') + '</div>';
+    html += '<div class="sgroup"><h3>Weekly reset zones</h3>';
+    s.zones.forEach(function (z, i) {
+      html += '<h4>Week ' + (i + 1) + ': ' + esc(z) + '</h4>' + s.jobs.filter(function (j) { return j.cad === 'zone' && j.week === i + 1; }).sort(order).map(function (j) { return srow(j, s); }).join('');
+    });
+    html += '</div><div class="sgroup"><h3>On their own schedule</h3>' + other.map(function (j) { return srow(j, s); }).join('') + '</div>';
+    if (ui.draft) {
+      html += '<div class="savebar"><span>Changes are not saved yet.</span><span class="row"><button type="button" class="btn ghost" data-act="discard">Discard</button>' +
+        '<button type="button" class="btn" data-act="save"' + (ui.busy ? ' disabled' : '') + '>' + (ui.busy ? 'Saving…' : 'Save for everyone') + '</button></span></div>';
+    } else {
+      html += '<section class="card"><h3>This device and the family link</h3><p>Send the family link to a phone to connect it. Anyone who has the link can see and tick the family&#39;s jobs, so share it only with the family.</p>' +
+        '<label class="field" for="famlink">Family link<input id="famlink" readonly value="' + esc(familyLink()) + '"></label>' +
+        '<div class="row"><button type="button" class="btn" data-act="copy-link">Copy the family link</button><button type="button" class="btn danger" data-act="disconnect">Disconnect this device</button></div></section>';
+    }
+    return html;
+  }
+  function validate(s) {
+    for (var i = 0; i < s.jobs.length; i++) {
+      var j = s.jobs[i];
+      if (!String(j.name || '').trim()) return 'A job has no name.';
+      if (!j.who || !j.who.length) return '"' + j.name + '" has nobody assigned.';
+      if (j.cad === 'every' && !(j.days >= 1 && /^\d{4}-\d{2}-\d{2}$/.test(j.anchor || ''))) return '"' + j.name + '" needs a number of days and a start date.';
+      if (j.cad === 'monthly' && !(j.dom >= 1 && j.dom <= 31)) return '"' + j.name + '" needs a day of the month.';
+    }
+    return '';
+  }
+  function save() {
+    var problem = validate(ui.draft);
+    if (problem) { toast(problem); return; }
+    var clean = JSON.parse(JSON.stringify(ui.draft));
+    clean.jobs.forEach(function (j) { delete j._flex; j.name = String(j.name).trim(); if (!j.note) delete j.note; if (!j.any || j.who.length < 2) delete j.any; });
+    ui.busy = true; render();
+    api({ a: 'save', state: clean, rev: rev, cursor: cursor }).then(function (res) {
+      ui.busy = false;
+      if (res && res.ok) {
+        st = clean; rev = res.rev; store.set('rh.state', st); store.set('rh.rev', rev);
+        ui.draft = null; ui.editing = null; absorb(res); fixMe();
+        toast('Saved. Every device picks it up within a minute.');
+      } else if (res && res.error === 'conflict') {
+        rev = res.rev;
+        toast('Someone else changed the schedule while you were editing. Your edits are still here: press Save again to replace theirs, or Discard to keep theirs.');
+      } else if (res && res.error === 'code') {
+        toast('The family code no longer matches. Open the family link again.');
+      } else {
+        toast('The save did not go through. Try again in a moment.');
+      }
+      render();
+    }, function () { ui.busy = false; render(); toast('No connection. Your edits are still here; try Save again when you are back online.'); });
+  }
+  function draftJob(id) { var js = ui.draft ? ui.draft.jobs : []; for (var i = 0; i < js.length; i++) if (js[i].id === id) return js[i]; return null; }
+  function applyField(j, el) {
+    var f = el.getAttribute('data-f'), form = el.closest('[data-form]');
+    function checked(name) {
+      return Array.prototype.slice.call(form.querySelectorAll('[data-f="' + name + '"]:checked')).map(function (x) { return x.value; });
+    }
+    if (f === 'name') j.name = el.value;
+    else if (f === 'note') j.note = el.value;
+    else if (f === 'who') { var w = checked('who'); j.who = ui.draft.people.map(function (p) { return p.id; }).filter(function (x) { return w.indexOf(x) >= 0; }); }
+    else if (f === 'any') j.any = el.checked;
+    else if (f === 'slot') j.slot = el.value;
+    else if (f === 'week') j.week = +el.value;
+    else if (f === 'days') j.days = Math.max(1, Math.round(+el.value || 1));
+    else if (f === 'anchor') j.anchor = el.value;
+    else if (f === 'dom') j.dom = Math.min(31, Math.max(1, Math.round(+el.value || 1)));
+    else if (f === 'dows') { j.dows = checked('dows').map(Number); j._flex = false; }
+    else if (f === 'cad') {
+      var v = el.value;
+      delete j._flex; delete j.dows; delete j.week; delete j.days; delete j.anchor; delete j.dom;
+      if (v === 'flex') { j.cad = 'weekly'; j.dows = []; }
+      else if (v === 'weekly') { j.cad = 'weekly'; j.dows = [today.getDay()]; j._flex = false; }
+      else if (v === 'zone') { j.cad = 'zone'; j.week = 1; delete j.slot; }
+      else if (v === 'every') { j.cad = 'every'; j.days = 14; j.anchor = FC.ymd(today); }
+      else if (v === 'monthly') { j.cad = 'monthly'; j.dom = 1; }
+      else j.cad = 'daily';
+      if (j.cad !== 'zone' && !j.slot) j.slot = 'anytime';
+    }
+  }
+
+  /* ---------- connecting a device ---------- */
+  function viewSetup() {
+    return '<section class="card"><h3>Connect this device</h3><p>Paste the family link here. If you opened this from your home screen, copy the link from the message it came in, then paste it.</p>' +
+      '<label class="field" for="su-l">Family link<input id="su-l" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" value="' + esc(ui.su.l || '') + '"></label>' +
+      '<div class="row"><button type="button" class="btn" data-act="connect"' + (ui.busy ? ' disabled' : '') + '>' + (ui.busy ? 'Connecting…' : 'Connect') + '</button></div>' +
+      (ui.su.err ? '<p role="alert"><strong>' + esc(ui.su.err) + '</strong></p>' : '') + '</section>' +
+      '<section class="card"><h3>First device</h3><p>Setting up for the first time? Paste the two details from the Setup tab of the Raven House sheet, then press Connect above.</p>' +
+      '<label class="field" for="su-u">Web app URL<input id="su-u" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" value="' + esc(ui.su.u) + '"></label>' +
+      '<label class="field" for="su-p">Family code<input id="su-p" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" value="' + esc(ui.su.p) + '"></label></section>';
+  }
+  function connect() {
+    var l = (document.getElementById('su-l').value || '').trim();
+    var u = (document.getElementById('su-u').value || '').trim(), p = (document.getElementById('su-p').value || '').trim();
+    ui.su = { l: l, u: u, p: p, err: '' };
+    var c = null;
+    if (l) {
+      var at = l.indexOf('#setup=');
+      c = at >= 0 ? decodeToken(l.slice(at + 7)) : null;
+      if (!c) { ui.su.err = 'That does not look like the family link. Copy the whole link and paste it again.'; render(); return; }
+    } else if (okUrl(u) && p) c = { u: u, p: p };
+    else { ui.su.err = 'Paste the family link, or enter the web app URL and the family code.'; render(); return; }
+    ui.busy = true; render();
+    api({ a: 'sync', rev: 0, cursor: 0 }, c).then(function (res) {
+      ui.busy = false;
+      if (res && res.ok && res.state) {
+        cfg = c; store.set('rh.cfg', cfg); forget(); absorb(res); sync.ok = true; sync.at = new Date(); ui.su = { l: '', u: '', p: '', err: '' };
+      } else if (res && res.error === 'code') ui.su.err = 'That family code did not match the sheet.';
+      else if (res && res.error === 'setup') ui.su.err = 'The sheet is not set up yet. Run "setup" in its Apps Script first.';
+      else ui.su.err = 'The sheet did not answer. Check the URL, and that the web app is deployed with access set to Anyone.';
+      render();
+    }, function () { ui.busy = false; ui.su.err = 'Could not reach the sheet. Check the link and your connection.'; render(); });
+  }
+  function viewLoading() {
+    return '<section class="card"><h3>Getting the schedule</h3><p>' + esc(statusText()) + '</p>' +
+      (sync.ok === false ? '<div class="row"><button type="button" class="btn" data-act="retry">Try again</button><button type="button" class="btn danger" data-act="disconnect">Disconnect this device</button></div>' : '') + '</section>';
+  }
+
+  /* ---------- shell ---------- */
+  function render() {
+    var keep = document.activeElement && document.activeElement.getAttribute ? (document.activeElement.getAttribute('data-key') || document.activeElement.id) : null;
+    var ready = !!(cfg && st);
+    var body = !cfg ? viewSetup() : !st ? viewLoading() :
+      ui.view === 'week' ? viewWeek() : ui.view === 'charts' ? viewCharts() : ui.view === 'reminders' ? viewReminders() : ui.view === 'schedule' ? viewSchedule() : viewToday();
+    var wide = ready && ui.me === 'all' && ui.view === 'today' ? ' wide' : '';
+    var html = '<header class="band"><div class="inner' + wide + '">' +
+      '<div class="top"><h1 class="brand">' + RAVEN + 'RAVEN HOUSE</h1><div class="todaydate">' + esc(longDate(today)) + '</div></div>';
+    if (ready) {
+      html += '<nav class="people" aria-label="Whose list">' + [{ id: 'all', name: 'Everyone' }].concat(st.people).map(function (p) {
+        return '<button type="button" data-me="' + esc(p.id) + '" data-p="' + esc(p.id) + '" aria-pressed="' + (ui.me === p.id ? 'true' : 'false') + '">' + esc(p.name) + '</button>';
+      }).join('') + '</nav>';
+    }
+    html += (cfg ? '<div class="sync" id="syncline">' + esc(statusText()) + '</div>' : '') + '</div></header><div class="wrap' + wide + '">';
+    if (ready) {
+      html += '<nav class="tabs" aria-label="Sections">' + VIEWS.map(function (v) {
+        return '<a href="#' + v + '"' + (ui.view === v ? ' aria-current="page"' : '') + '>' + VIEW_NAMES[v] + '</a>';
+      }).join('') + '</nav>';
+    }
+    $app.innerHTML = html + '<main class="list" style="gap:16px">' + body + '</main></div>';
+    if (keep) {
+      var el = document.getElementById(keep) || $app.querySelector('[data-key="' + String(keep).replace(/"/g, '') + '"]');
+      if (el && el.focus) { try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); } }
+    }
+  }
+
+  $app.addEventListener('click', function (ev) {
+    var t = ev.target.closest('button, a');
+    if (!t || !$app.contains(t)) return;
+    if (t.hasAttribute('data-key')) {
+      var k = t.getAttribute('data-key'), val = done[k] ? 0 : 1;
+      if (val) done[k] = 1; else delete done[k];
+      pending = pending.filter(function (x) { return x.key !== k; });
+      pending.push({ key: k, val: val });
+      store.set('rh.done', done); store.set('rh.pending', pending);
+      render(); syncNow(); return;
+    }
+    if (t.hasAttribute('data-me')) { ui.me = t.getAttribute('data-me'); store.set('rh.me', ui.me); render(); return; }
+    var act = t.getAttribute('data-act');
+    if (!act) return;
+    if (act === 'prev') ui.date = FC.addDays(ui.date, -1);
+    else if (act === 'next') ui.date = FC.addDays(ui.date, 1);
+    else if (act === 'goto-today') ui.date = today;
+    else if (act === 'cm-prev') ui.cm = new Date(ui.cm.getFullYear(), ui.cm.getMonth() - 1, 1);
+    else if (act === 'cm-next') ui.cm = new Date(ui.cm.getFullYear(), ui.cm.getMonth() + 1, 1);
+    else if (act === 'dl-family') { downloadChart('family'); return; }
+    else if (act === 'dl-person') { downloadChart('person'); return; }
+    else if (act === 'connect') { connect(); return; }
+    else if (act === 'retry') { sync.ok = null; render(); syncNow(); return; }
+    else if (act === 'copy' || act === 'copy-link') {
+      var text = act === 'copy' ? reminderText(t.getAttribute('data-who')) : familyLink();
+      var fail = function () {
+        var box = document.getElementById('famlink');
+        if (act === 'copy-link' && box) { box.focus(); box.select(); toast('Copying was blocked. The link is selected: copy it by hand.'); }
+        else toast('Copying was blocked here. Select the list and copy it by hand.');
+      };
+      try { navigator.clipboard.writeText(text).then(function () { toast('Copied.'); }, fail); } catch (e) { fail(); }
+      return;
+    }
+    else if (act === 'disconnect') {
+      cfg = null; store.del('rh.cfg'); forget(); sync.ok = null; ui.draft = null; ui.editing = null;
+    }
+    else if (act === 'start-edit') { ui.draft = JSON.parse(JSON.stringify(st)); ui.editing = null; }
+    else if (act === 'discard') { ui.draft = null; ui.editing = null; syncNow(); }
+    else if (act === 'save') { save(); return; }
+    else if (act === 'edit-job') ui.editing = t.getAttribute('data-id');
+    else if (act === 'close-edit') ui.editing = null;
+    else if (act === 'del-job') {
+      var id = t.getAttribute('data-id');
+      ui.draft.jobs = ui.draft.jobs.filter(function (j) { return j.id !== id; }); ui.editing = null;
+    }
+    else if (act === 'add-job') {
+      var nj = { id: 'n' + Date.now().toString(36), name: 'New job', who: [ui.draft.people[0].id], cad: 'daily', slot: 'anytime' };
+      ui.draft.jobs.push(nj); ui.editing = nj.id;
+    }
+    render();
+    if (act === 'add-job') { var f = document.getElementById('f-' + ui.editing + '-name'); if (f) { f.focus(); f.select(); f.scrollIntoView({ block: 'center' }); } }
+  });
+  $app.addEventListener('input', function (ev) {
+    var el = ev.target;
+    if (!ui.draft || !el.getAttribute) return;
+    var f = el.getAttribute('data-f');
+    if (f === 'name' || f === 'note') {
+      var form = el.closest('[data-form]'), j = form && draftJob(form.getAttribute('data-form'));
+      if (j) applyField(j, el);
+    }
+  });
+  $app.addEventListener('change', function (ev) {
+    var el = ev.target;
+    if (!el.getAttribute) return;
+    var set = el.getAttribute('data-set');
+    if (set === 'cp' || set === 'cs') { ui[set] = el.value; return; }
+    if (!ui.draft) return;
+    if (set === 'resetDay') { ui.draft.resetDay = +el.value; render(); return; }
+    if (set === 'resetTime') { if (el.value) ui.draft.resetTime = el.value; return; }
+    var tm = el.getAttribute('data-time');
+    if (tm) { if (el.value) ui.draft.times[tm] = el.value; return; }
+    var f = el.getAttribute('data-f');
+    if (!f) return;
+    var form = el.closest('[data-form]'), j = form && draftJob(form.getAttribute('data-form'));
+    if (!j) return;
+    applyField(j, el);
+    if (f !== 'name' && f !== 'note') render();
+  });
+  window.addEventListener('hashchange', function () { ui.view = readHash(); render(); window.scrollTo(0, 0); syncNow(); });
+  window.addEventListener('online', function () { syncNow(); });
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) return;
+    var t = midnight();
+    if (+t !== +today) { if (+ui.date === +today) ui.date = t; today = t; render(); }
+    syncNow();
+  });
+  setInterval(function () { if (!document.hidden) syncNow(); }, POLL_MS);
+
+  ui.view = readHash();
+  fixMe();
+  render();
+  syncNow();
+})();
+</script>
+</body>
+</html>
