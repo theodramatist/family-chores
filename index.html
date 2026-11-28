@@ -171,12 +171,26 @@ legend { font-size: 14px; font-weight: 800; padding: 0; margin-bottom: 4px; }
 .acc .row { grid-column: 1 / -1; }
 .acc .btn { min-height: 40px; padding: 6px 12px; font-size: 15px; }
 .signin .row { align-items: center; }
+
+/* late jobs, carried over from the day they were due */
+.lateh span { font: 600 14px var(--body); color: var(--muted); margin-left: 6px; }
+.job.late { border-style: dashed; }
+.lateflag { display: inline-block; background: #A51D15; color: var(--white); font-size: 11.5px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; padding: 1px 8px; border-radius: 99px; margin-right: 3px; vertical-align: 1px; }
+.job[aria-checked="true"] .lateflag { background: var(--ink); color: var(--white); }
+.tally { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.tally li { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 8px; align-items: center; padding-bottom: 8px; border-bottom: 2px solid var(--rule); }
+.tally li:last-child { border-bottom: 0; padding-bottom: 0; }
+.tally .tn { font-weight: 600; overflow-wrap: anywhere; grid-column: span 1; }
+.tally li > .tn:first-child { grid-column: 1 / 3; }
+.tally small { display: block; font-weight: 400; color: var(--muted); font-size: 14px; }
+.tally b { font-variant-numeric: tabular-nums; white-space: nowrap; background: var(--butter); border: 2px solid var(--ink); border-radius: 99px; padding: 1px 10px; font-size: 14.5px; }
 </style>
 </head>
 <body>
 <div id="app"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>var RH_API = "https://script.google.com/macros/s/AKfycbz-bEy3a2itjJPsO3tm1BdovNRpy2AHU8Kq_mODR8p-g_QGnRe6vPecRxkvbzFld7xU/exec";
+var RH_SINCE = "2026-11-27";
 var FC_RAVEN={"w":946.6,"h":1011.2,"svg":"<svg viewBox=\"0 0 946.6 1011.2\" aria-hidden=\"true\"><path d=\"M12.5 905.4C14.3 901.4 16.4 897.6 18.9 893.9C19.5 893 20.2 892.1 21 891.3C32.5 879.5 47.3 871.4 63.5 867.9C64.8 867.8 66.1 867.8 67.4 867.9C81.2 865.4 97.7 863.6 112.5 861.8L135.7 858.8C143.1 857.4 167.2 840.7 210.7 786.8C216 780.3 220.5 775.1 224.2 770.6C237.5 754.8 238.2 753.4 238.2 745.6C236.7 725.9 233.3 706.4 228 687.4C226.1 678.7 224.2 670.2 222.6 662.4C58.4 580.4 0 459.2 49.7 303.4L59.4 220.2C68.7 128.7 111.2 56.1 176 21.2C202.7 7.2 232.4 0 262.5 0.2C292.7 0.3 322.3 7.9 348.9 22.2C442.4 9.7 509.1 28.7 547.2 77.4C549.3 80.1 550.6 83.2 551 86.5C551.5 89.8 551 93.1 549.7 96.2C548.5 99.3 546.5 102 543.8 104C541.2 106 538 107.2 534.7 107.6C527 108.6 519.6 109.3 512.5 110.1C485.6 112.3 458.9 117.2 433 124.7C394.4 135.8 356.1 173.3 364.9 205.2C365.9 209.1 365.6 213.3 364.1 217.1L373.2 222.2C374.6 223.1 375.9 224.1 377.1 225.2C379.3 227.5 381.6 229.6 384.1 231.6C436.8 273.1 485.8 319.1 530.6 369.1C552.9 394.1 583 426.6 614.9 460.3C683 532.8 760.1 614.9 796.7 670.3C799.6 674.8 800.5 680.2 799.2 685.4C797.9 690.5 794.4 694.8 789.7 697.3C779.3 702.4 767.6 704.5 756 703.4C763.1 712.1 771.1 721.4 779.4 731.3C863.5 831.3 933.9 917.2 943.7 956.3C946.6 965.5 946.1 975.5 942.2 984.3C938.2 993.1 931.3 1000.2 922.5 1004.2C911.9 1008.9 900.4 1011.2 888.9 1010.9C815.9 1010.9 718.8 935.9 706.4 925.9C697.6 919.1 688.6 911.7 679.5 903.9C679 907.6 677.3 911 674.7 913.7C672.1 916.7 668.5 918.7 664.6 919.4C660.7 920.2 656.6 919.7 653 917.9L619.4 901.1L617.7 900.2C602.3 890.3 587.7 879 574.2 866.6C550.7 845.2 525.2 826.2 498 809.8L478 817.9C454.6 839 432.9 861.9 413.1 886.4L411.7 888.1C422.9 903.3 431 918.4 425.1 936.1C423.7 940.4 420.7 944 416.8 946.3C412.8 948.6 408.2 949.4 403.7 948.5C399.3 947.6 395.3 945.2 392.5 941.6L390.6 939.1L388.2 935.8C381.8 941 373.7 943.5 365.5 942.9C364.5 943.1 363.4 943.1 362.4 942.9C337.4 939.3 286.1 933.7 260.9 932.8L263.5 928.2C263.8 927.7 264.1 927.2 264.4 926.7L303.7 842.9L353 783.2C357.2 778 358.3 770.9 355.9 764.7C353.6 758.4 348 753.9 341.4 752.9C334.8 751.8 328.1 754.4 323.9 759.6L273.9 821.1C272.9 822.3 272 823.6 271.4 825.1L231.7 910.4L218.4 933.2C213.9 932.5 209.8 930.1 207 926.4C203.6 927.4 200.1 928.1 196.5 928.4C193.1 928.9 189.6 928.9 186.2 928.4L175.5 928.4C172.4 930.5 168.8 931.6 165.1 931.6C161.4 931.6 157.8 930.5 154.7 928.4L138 930.4C129.7 931.6 121.2 932.7 113 933.1C109.1 933.3 105.3 932.3 102 930.3C98.7 928.3 96.1 925.3 94.5 921.8C89.8 922 85.1 922.6 80.5 923.6L75.2 925.1C70.8 926.5 66.2 927.4 61.5 927.9C55.4 928.6 49.3 927.8 43.6 925.6L39.7 928.3C35.2 931.1 29.8 931.8 24.7 930.4C19.6 928.9 15.4 925.3 13.1 920.6C10.8 915.9 10.6 910.4 12.5 905.4Z\" fill=\"#14141A\"/><path d=\"M275.7 111.2C280.6 109.9 284.8 106.6 287.2 102.2C289.6 97.7 290.2 92.5 288.7 87.7C287.3 82.8 283.9 78.8 279.4 76.5C274.9 74.1 269.7 73.7 264.9 75.3L224.7 87.8C219 89.6 214.5 94 212.6 99.7C210.7 105.4 211.6 111.6 215.1 116.5C218.5 121.4 224.1 124.4 230.1 124.4C232 124.4 233.8 124.2 235.6 123.7Z\" fill=\"#FFD23F\"/></svg>","body":{"s":[12.5,905.4],"segs":[[1.8,-4.0,3.9,-7.8,6.4,-11.5],[0.6,-0.9,1.3,-1.8,2.1,-2.6],[11.5,-11.8,26.3,-19.9,42.5,-23.4],[1.3,-0.1,2.6,-0.1,3.9,0.0],[13.8,-2.5,30.3,-4.3,45.1,-6.1],[23.2,-3.0],[7.4,-1.4,31.5,-18.1,75.0,-72.0],[5.3,-6.5,9.8,-11.7,13.5,-16.2],[13.3,-15.8,14.0,-17.2,14.0,-25.0],[-1.5,-19.7,-4.9,-39.2,-10.2,-58.2],[-1.9,-8.7,-3.8,-17.2,-5.4,-25.0],[-164.2,-82.0,-222.6,-203.2,-172.9,-359.0],[9.7,-83.2],[9.3,-91.5,51.8,-164.1,116.6,-199.0],[26.7,-14.0,56.4,-21.2,86.5,-21.0],[30.2,0.1,59.8,7.7,86.4,22.0],[93.5,-12.5,160.2,6.5,198.3,55.2],[2.1,2.7,3.4,5.8,3.8,9.1],[0.5,3.3,0.0,6.6,-1.3,9.7],[-1.2,3.1,-3.2,5.8,-5.9,7.8],[-2.6,2.0,-5.8,3.2,-9.1,3.6],[-7.7,1.0,-15.1,1.7,-22.2,2.5],[-26.9,2.2,-53.6,7.1,-79.5,14.6],[-38.6,11.1,-76.9,48.6,-68.1,80.5],[1.0,3.9,0.7,8.1,-0.8,11.9],[9.1,5.1],[1.4,0.9,2.7,1.9,3.9,3.0],[2.2,2.3,4.5,4.4,7.0,6.4],[52.7,41.5,101.7,87.5,146.5,137.5],[22.3,25.0,52.4,57.5,84.3,91.2],[68.1,72.5,145.2,154.6,181.8,210.0],[2.9,4.5,3.8,9.9,2.5,15.1],[-1.3,5.1,-4.8,9.4,-9.5,11.9],[-10.4,5.1,-22.1,7.2,-33.7,6.1],[7.1,8.7,15.1,18.0,23.4,27.9],[84.1,100.0,154.5,185.9,164.3,225.0],[2.9,9.2,2.4,19.2,-1.5,28.0],[-4.0,8.8,-10.9,15.9,-19.7,19.9],[-10.6,4.7,-22.1,7.0,-33.6,6.7],[-73.0,0.0,-170.1,-75.0,-182.5,-85.0],[-8.8,-6.8,-17.8,-14.2,-26.9,-22.0],[-0.5,3.7,-2.2,7.1,-4.8,9.8],[-2.6,3.0,-6.2,5.0,-10.1,5.7],[-3.9,0.8,-8.0,0.3,-11.6,-1.5],[-33.6,-16.8],[-1.7,-0.9],[-15.4,-9.9,-30.0,-21.2,-43.5,-33.6],[-23.5,-21.4,-49.0,-40.4,-76.2,-56.8],[-20.0,8.1],[-23.4,21.1,-45.1,44.0,-64.9,68.5],[-1.4,1.7],[11.2,15.2,19.3,30.3,13.4,48.0],[-1.4,4.3,-4.4,7.9,-8.3,10.2],[-4.0,2.3,-8.6,3.1,-13.1,2.2],[-4.4,-0.9,-8.4,-3.3,-11.2,-6.9],[-1.9,-2.5],[-2.4,-3.3],[-6.4,5.2,-14.5,7.7,-22.7,7.1],[-1.0,0.2,-2.1,0.2,-3.1,0.0],[-25.0,-3.6,-76.3,-9.2,-101.5,-10.1],[2.6,-4.6],[0.3,-0.5,0.6,-1.0,0.9,-1.5],[39.3,-83.8],[49.3,-59.7],[4.2,-5.2,5.3,-12.3,2.9,-18.5],[-2.3,-6.3,-7.9,-10.8,-14.5,-11.8],[-6.6,-1.1,-13.3,1.5,-17.5,6.7],[-50.0,61.5],[-1.0,1.2,-1.9,2.5,-2.5,4.0],[-39.7,85.3],[-13.3,22.8],[-4.5,-0.7,-8.6,-3.1,-11.4,-6.8],[-3.4,1.0,-6.9,1.7,-10.5,2.0],[-3.4,0.5,-6.9,0.5,-10.3,0.0],[-10.7,0.0],[-3.1,2.1,-6.7,3.2,-10.4,3.2],[-3.7,0.0,-7.3,-1.1,-10.4,-3.2],[-16.7,2.0],[-8.3,1.2,-16.8,2.3,-25.0,2.7],[-3.9,0.2,-7.7,-0.8,-11.0,-2.8],[-3.3,-2.0,-5.9,-5.0,-7.5,-8.5],[-4.7,0.2,-9.4,0.8,-14.0,1.8],[-5.3,1.5],[-4.4,1.4,-9.0,2.3,-13.7,2.8],[-6.1,0.7,-12.2,-0.1,-17.9,-2.3],[-3.9,2.7],[-4.5,2.8,-9.9,3.5,-15.0,2.1],[-5.1,-1.5,-9.3,-5.1,-11.6,-9.8],[-2.3,-4.7,-2.5,-10.2,-0.6,-15.2]]},"eyes":[{"s":[275.7,111.2],"segs":[[4.9,-1.3,9.1,-4.6,11.5,-9.0],[2.4,-4.5,3.0,-9.7,1.5,-14.5],[-1.4,-4.9,-4.8,-8.9,-9.3,-11.2],[-4.5,-2.4,-9.7,-2.8,-14.5,-1.2],[-40.2,12.5],[-5.7,1.8,-10.2,6.2,-12.1,11.9],[-1.9,5.7,-1.0,11.9,2.5,16.8],[3.4,4.9,9.0,7.9,15.0,7.9],[1.9,0.0,3.7,-0.2,5.5,-0.7]]}]};
 /* Family Chores: schedule logic. Pure functions, shared by the app, the charts and the tests. */
 var FC = (function () {
@@ -235,8 +249,19 @@ var FC = (function () {
         return diff >= 0 && job.days > 0 && diff % job.days === 0;
       }
       case 'monthly': return d.getDate() === Math.min(job.dom, daysInMonth(d.getFullYear(), d.getMonth()));
+      case 'reset': return isReset(d, st);
+      case 'seasonal': return isReset(d, st) && zoneIndex(d, st) < 0;
     }
     return false;
+  }
+  /* The weekly pickup and the fifth-week seasonal job are not in the job list. These stand in for them
+     wherever every kind of job has to be walked the same way. Their check-off keys match the ones the lists use. */
+  function extras(st) {
+    var all = st.people.map(function (p) { return p.id; });
+    return [
+      { id: 'reset', name: 'Whole-house pickup', cad: 'reset', who: all },
+      { id: 'seasonal', name: st.seasonal, cad: 'seasonal', who: all }
+    ];
   }
   function isFlex(job) { return job.cad === 'weekly' && (!job.dows || job.dows.length === 0); }
   function has(job, pid) { return !pid || job.who.indexOf(pid) >= 0; }
@@ -264,6 +289,61 @@ var FC = (function () {
   /* Keys for check-offs. Flexible weekly jobs are keyed by their week. */
   function doneKey(job, pid, d) {
     return (isFlex(job) ? 'W' + ymd(weekStart(d)) : ymd(d)) + '|' + job.id + '|' + pid;
+  }
+
+  /* Has this turn of the job been ticked? A job either of two people can do counts when either one ticked it. */
+  function isDone(job, pid, d, done) {
+    if (job.any) return job.who.some(function (w) { return !!done[doneKey(job, w, d)]; });
+    return !!done[doneKey(job, pid, d)];
+  }
+  /* The last date before d that a job came due, looking back at most max days and never before floor. */
+  function lastDue(job, d, st, max, floor) {
+    for (var i = 1; i <= max; i++) {
+      var o = addDays(d, -i);
+      if (floor && o < floor) return null;
+      if (dueOn(job, o, st)) return o;
+    }
+    return null;
+  }
+  /* What one person still owes on date d from earlier days: a job that was not ticked on its day stays owed
+     until its next turn comes round (a new turn replaces it) or max days have passed. Daily jobs and
+     "sometime this week" jobs never carry over, because their next turn starts at once. A job marked
+     nocarry belongs to its day only (cooking Tuesday's dinner cannot be made up on Thursday).
+     asOf, when given, is the real today while d is a later day being looked at: a job due today or
+     after is not late yet, so only turns from before asOf are listed. */
+  function lateFor(pid, d, st, done, floor, max, asOf) {
+    var out = [];
+    st.jobs.concat(extras(st)).forEach(function (j) {
+      if (j.who.indexOf(pid) < 0 || j.nocarry || isFlex(j) || dueOn(j, d, st)) return;
+      var o = lastDue(j, d, st, max, floor);
+      if (o && !(asOf && o >= asOf) && !isDone(j, pid, o, done)) out.push({ job: j, from: o, key: doneKey(j, pid, o) });
+    });
+    out.sort(function (a, b) { return (a.from - b.from) || bySlot(a.job, b.job); });
+    return out;
+  }
+  /* How often each of one person's jobs went undone: of the turns in the last max days (and since floor) whose
+     time has run out, how many were never ticked. A turn that is late but still open is not counted yet. */
+  function tally(pid, today, st, done, floor, max) {
+    var out = [];
+    st.jobs.concat(extras(st)).forEach(function (j) {
+      if (j.who.indexOf(pid) < 0) return;
+      var total = 0, missed = 0, last = null;
+      function count(o) { total++; if (!isDone(j, pid, o, done)) { missed++; if (!last) last = o; } }
+      if (isFlex(j)) {
+        for (var ws = addDays(weekStart(today), -7); dayNum(today) - dayNum(ws) <= max + 6 && !(floor && ws < floor); ws = addDays(ws, -7)) count(ws);
+      } else {
+        var later = !!j.nocarry || dueOn(j, today, st);   /* a day-only job has run out as soon as its day is over */
+        for (var i = 1; i <= max; i++) {
+          var o = addDays(today, -i);
+          if (floor && o < floor) break;
+          if (!dueOn(j, o, st)) continue;
+          if (later) count(o);
+          later = true;
+        }
+      }
+      if (total) out.push({ job: j, total: total, missed: missed, last: last });
+    });
+    return out;
   }
 
   function person(st, id) { for (var i = 0; i < st.people.length; i++) if (st.people[i].id === id) return st.people[i]; return null; }
@@ -342,7 +422,7 @@ var FC = (function () {
     DOW: DOW, DOW3: DOW3, MONTHS: MONTHS, MON3: MON3, SLOTS: SLOTS,
     ymd: ymd, parseYmd: parseYmd, addDays: addDays, daysInMonth: daysInMonth, nthOfMonth: nthOfMonth, weekStart: weekStart,
     fmtTime: fmtTime, shiftTime: shiftTime, isReset: isReset, zoneIndex: zoneIndex, dueOn: dueOn, isFlex: isFlex, has: has,
-    dayPlan: dayPlan, doneKey: doneKey, person: person, whoLabel: whoLabel, groupKey: groupKey, daysLabel: daysLabel,
+    dayPlan: dayPlan, doneKey: doneKey, extras: extras, isDone: isDone, lastDue: lastDue, lateFor: lateFor, tally: tally, person: person, whoLabel: whoLabel, groupKey: groupKey, daysLabel: daysLabel,
     whenLabel: whenLabel, ordinal: ordinal, reminders: reminders, monthOccurrences: monthOccurrences, resetDates: resetDates, bySlot: bySlot
   };
 })();
@@ -694,6 +774,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = FCCharts;
   var RAVEN = FC_RAVEN.svg;
   var JSPDF_URL = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
   var POLL_MS = 25000;
+  var CARRY_DAYS = 56;   /* how far back a late job is carried, and how far back misses are counted; the device keeps 62 days of ticks */
 
   var store = {
     get: function (k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
@@ -724,6 +805,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = FCCharts;
     me: store.get('rh.me') || 'all', view: 'today', date: today,
     cm: today.getDate() >= 24 ? new Date(today.getFullYear(), today.getMonth() + 1, 1) : new Date(today.getFullYear(), today.getMonth(), 1),
     cp: null, cs: 'tabloid', draft: null, editing: null, busy: false,
+    kept: {},                                        /* late jobs ticked in this sitting stay on the list, so a slip can be undone */
     si: { mode: 'in', name: '', err: '' },          /* the sign-in screen */
     acc: { list: null, code: null, busy: false }    /* the adults' view of everyone's sign-in */
   };
@@ -737,13 +819,18 @@ if (typeof module !== 'undefined' && module.exports) module.exports = FCCharts;
     var h = (location.hash || '').replace(/^#/, '');
     return VIEWS.indexOf(h) >= 0 ? h : 'today';
   }
+  /* Late and missed jobs are counted from this date: the schedule's own setting, or the day the count was switched on. */
+  function sinceYmd() {
+    var s = (cur() && cur().since) || (typeof RH_SINCE === 'string' ? RH_SINCE : '');
+    return /^\d{4}-\d{2}-\d{2}$/.test(s) ? s : FC.ymd(today);
+  }
   function me() { return auth && st ? FC.person(st, auth.id) : null; }
   function adult() { var p = me(); return !!p && !p.kid; }
   /* Leaves nothing of the family's on this device. */
   function signedOut(msg) {
     auth = null; store.del('rh.auth'); store.del('rh.me'); forget();
     sync = { busy: false, ok: null, at: null, err: '' };
-    ui.me = 'all'; ui.draft = null; ui.editing = null; ui.busy = false;
+    ui.me = 'all'; ui.draft = null; ui.editing = null; ui.busy = false; ui.kept = {};
     ui.acc = { list: null, code: null, busy: false };
     ui.si = { mode: 'in', name: '', err: msg || '' };
   }
@@ -870,39 +957,60 @@ if (typeof module !== 'undefined' && module.exports) module.exports = FCCharts;
     if (job.note) bits.push(job.note);
     return bits.join(' ');
   }
-  function rowHtml(key, label, metaText, pid) {
-    return '<button type="button" class="job" role="checkbox" aria-checked="' + (done[key] ? 'true' : 'false') + '" data-key="' + esc(key) + '" data-p="' + esc(pid) + '">' +
+  /* One tickable row. late: the text after the "Late" flag, for a job carried over from an earlier day. */
+  function rowHtml(key, label, metaText, pid, on, also, late) {
+    return '<button type="button" class="job' + (late ? ' late' : '') + '" role="checkbox" aria-checked="' + (on ? 'true' : 'false') + '" data-key="' + esc(key) + '"' +
+      (also && also.length ? ' data-also="' + esc(also.join(',')) + '"' : '') + (late ? ' data-late="1"' : '') + ' data-p="' + esc(pid) + '">' +
       '<span class="tick" aria-hidden="true"></span><span class="jt"><span class="jn">' + esc(label) + '</span>' +
-      (metaText ? '<span class="jm">' + esc(metaText) + '</span>' : '') + '</span></button>';
+      (late || metaText ? '<span class="jm">' + (late ? '<b class="lateflag">Late</b> ' + esc(late) + (metaText ? ' ' : '') : '') + esc(metaText) + '</span>' : '') + '</span></button>';
+  }
+  function sinceWhen(from, d) {
+    var n = Math.round((d - from) / 864e5);
+    return 'since ' + (n === 1 ? 'yesterday' : n < 7 ? FC.DOW[from.getDay()] : FC.MON3[from.getMonth()] + ' ' + from.getDate()) + '.';
   }
   function personDay(pid, d) {
-    var plan = FC.dayPlan(pid, d, st), html = '', keys = [];
+    var plan = FC.dayPlan(pid, d, st), html = '', total = 0, n = 0;
+    /* a job either of two people can do shows as done for both, and either can untick it */
+    function row(j, day, late) {
+      var k = FC.doneKey(j, pid, day), on = FC.isDone(j, pid, day, done);
+      var also = j.any ? j.who.filter(function (w) { return w !== pid; }).map(function (w) { return FC.doneKey(j, w, day); }) : null;
+      total++; if (on) n++;
+      return rowHtml(k, j.name, meta(j, pid), pid, on, also, late);
+    }
+    /* carried over from earlier days, shown from today on; ticking one ticks the day it was due */
+    if (+d >= +today) {
+      var view = Object.create(done);
+      Object.keys(ui.kept).forEach(function (k) { view[k] = 0; });
+      var late = FC.lateFor(pid, d, st, view, FC.parseYmd(sinceYmd()), CARRY_DAYS, today);
+      if (late.length) {
+        html += '<h3 class="slot lateh">Late <span>' + late.length + ' still to do from earlier</span></h3>';
+        late.forEach(function (it) { html += row(it.job, it.from, sinceWhen(it.from, d)); });
+      }
+    }
     FC.SLOTS.forEach(function (sl) {
       var js = plan.timed.filter(function (j) { return (j.slot || 'anytime') === sl.id; });
       if (!js.length) return;
       html += '<h3 class="slot">' + esc(sl.label) + '</h3>';
-      js.forEach(function (j) { var k = FC.doneKey(j, pid, d); keys.push(k); html += rowHtml(k, j.name, meta(j, pid), pid); });
+      js.forEach(function (j) { html += row(j, d); });
     });
     if (plan.reset) {
-      var rk = FC.ymd(d) + '|reset|' + pid; keys.push(rk);
+      var ex = FC.extras(st);
       html += '<section class="reset" data-p="' + esc(pid) + '"><h3>Weekly reset <span>' + esc(FC.fmtTime(st.resetTime)) + '</span></h3>' +
-        '<p class="zone">' + (plan.zoneName ? 'Zone: ' + esc(plan.zoneName) : 'Fifth week') + '</p>' + rowHtml(rk, 'Whole-house pickup', '', pid);
+        '<p class="zone">' + (plan.zoneName ? 'Zone: ' + esc(plan.zoneName) : 'Fifth week') + '</p>' + row(ex[0], d);
       if (plan.zoneName) {
-        plan.zone.forEach(function (j) { var k = FC.doneKey(j, pid, d); keys.push(k); html += rowHtml(k, j.name, meta(j, pid), pid); });
+        plan.zone.forEach(function (j) { html += row(j, d); });
         if (!plan.zone.length) html += '<p class="none">No zone job for you this week. Help where it is needed.</p>';
       } else {
-        var sk = FC.ymd(d) + '|seasonal|' + pid; keys.push(sk);
-        html += rowHtml(sk, st.seasonal, '', pid);
+        html += row(ex[1], d);
       }
       html += '</section>';
     }
     if (plan.flex.length) {
       html += '<h3 class="slot">Sometime this week</h3>';
-      plan.flex.forEach(function (j) { var k = FC.doneKey(j, pid, d); keys.push(k); html += rowHtml(k, j.name, meta(j, pid), pid); });
+      plan.flex.forEach(function (j) { html += row(j, d); });
     }
-    if (!keys.length) html = '<p class="none">Nothing scheduled.</p>';
-    var n = keys.filter(function (k) { return done[k]; }).length;
-    return { html: html, total: keys.length, done: n };
+    if (!total) html = '<p class="none">Nothing scheduled.</p>';
+    return { html: html, total: total, done: n };
   }
   function habitsCard(pid) {
     var kid = !!(pid && (FC.person(st, pid) || {}).kid);
@@ -932,11 +1040,29 @@ if (typeof module !== 'undefined' && module.exports) module.exports = FCCharts;
   }
 
   /* ---------- Week ---------- */
+  /* How often jobs went undone. A turn counts once its time has run out: the job's next turn arrived and nobody had ticked it. */
+  function missedCard(pid) {
+    var floor = FC.parseYmd(sinceYmd()), whole = Math.round((today - floor) / 864e5) > CARRY_DAYS;
+    var rows = [];
+    (pid ? [FC.person(st, pid)] : st.people).forEach(function (p) {
+      FC.tally(p.id, today, st, done, floor, CARRY_DAYS).forEach(function (t) { if (t.missed) rows.push({ p: p, t: t }); });
+    });
+    rows.sort(function (a, b) { return (b.t.missed - a.t.missed) || (b.t.last - a.t.last); });
+    var h = '<section class="card"><h3>Missed jobs</h3><p>' + (whole ? 'Counted over the last 8 weeks.' : 'Counted since ' + esc(shortDate(floor)) + '.') +
+      ' A job counts as missed when its next turn came round and it had not been ticked. A late job that can still be done is not counted yet.</p>';
+    if (!rows.length) return h + '<p class="none">Nothing missed' + (pid ? '' : ' by anyone') + '.</p></section>';
+    return h + '<ul class="tally">' + rows.map(function (r) {
+      var flexWeek = FC.isFlex(r.t.job);
+      return '<li>' + (pid ? '' : '<span class="chip" data-p="' + esc(r.p.id) + '">' + esc(r.p.name) + '</span>') + '<span class="tn">' + esc(r.t.job.name) +
+        '<small>Last missed ' + (flexWeek ? 'the week of ' : '') + esc(shortDate(r.t.last)) + '</small></span>' +
+        '<b>' + r.t.missed + ' of ' + r.t.total + ' missed</b></li>';
+    }).join('') + '</ul></section>';
+  }
   function viewWeek() {
     var pid = ui.me === 'all' ? null : ui.me, all = !pid;
     function li(j) { return '<li>' + (all ? chips(j, st) : '') + '<span>' + esc(j.name) + '</span></li>'; }
     var daily = st.jobs.filter(function (j) { return FC.has(j, pid) && j.cad === 'daily'; }).sort(FC.bySlot);
-    var html = '<section class="card"><h3>Every day</h3><ul class="plain">' + daily.map(li).join('') + '</ul></section>';
+    var html = missedCard(pid) + '<section class="card"><h3>Every day</h3><ul class="plain">' + daily.map(li).join('') + '</ul></section>';
     for (var i = 0; i < 7; i++) {
       var d = FC.addDays(today, i), plan = FC.dayPlan(pid, d, st);
       var items = plan.timed.filter(function (j) { return j.cad !== 'daily'; });
@@ -1060,6 +1186,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = FCCharts;
         return '<label class="check"><input type="checkbox" id="' + id + '-d-' + i + '" data-f="dows" value="' + i + '"' + ((j.dows || []).indexOf(i) >= 0 ? ' checked' : '') + '>' + n + '</label>';
       }).join('') + '</fieldset>';
     }
+    if (kind !== 'daily' && kind !== 'flex') {
+      h += '<label class="check"><input type="checkbox" id="' + id + '-carry" data-f="carry"' + (j.nocarry ? '' : ' checked') + '>If it is missed, keep it on the list as late until its next turn</label>';
+    }
     h += '<div class="row"><button type="button" class="btn" data-act="close-edit">Done</button><button type="button" class="btn danger" data-act="del-job" data-id="' + esc(j.id) + '">Delete this job</button></div></div>';
     return h;
   }
@@ -1121,7 +1250,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = FCCharts;
         }).join('') + '</select></label><label class="field" for="set-rt">Reset time<input id="set-rt" type="time" data-set="resetTime" value="' + esc(s.resetTime) + '"></label></div>' +
         '<div class="row">' + FC.SLOTS.map(function (sl) {
           return '<label class="field" for="set-t-' + sl.id + '">' + esc(sl.id === 'anytime' ? 'Any time (reminder)' : sl.label) + '<input id="set-t-' + sl.id + '" type="time" data-time="' + sl.id + '" value="' + esc(s.times[sl.id]) + '"></label>';
-        }).join('') + '</div></section>';
+        }).join('') + '</div>' +
+        '<div class="row"><label class="field" for="set-since">Count late and missed jobs from<input id="set-since" type="date" data-set="since" value="' + esc(sinceYmd()) + '"></label></div>' +
+        '<p class="none">Nothing due before this date shows as late or counts as missed. Move it forward after a trip to start fresh.</p></section>';
     } else {
       html += '<section class="card"><h3>Who does what</h3><p>Jobs stay with a person for a month, then trade. The reset is ' + esc(FC.DOW[s.resetDay]) + 's at ' + esc(FC.fmtTime(s.resetTime)) +
         '.</p>' + (adult() ? '<div class="row"><button type="button" class="btn ghost" data-act="start-edit">Edit the schedule</button></div>' : '<p class="none">The adults can change the schedule from their own sign-in.</p>') + '</section>';
@@ -1194,6 +1325,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = FCCharts;
     else if (f === 'note') j.note = el.value;
     else if (f === 'who') { var w = checked('who'); j.who = ui.draft.people.map(function (p) { return p.id; }).filter(function (x) { return w.indexOf(x) >= 0; }); }
     else if (f === 'any') j.any = el.checked;
+    else if (f === 'carry') { if (el.checked) delete j.nocarry; else j.nocarry = true; }
     else if (f === 'slot') j.slot = el.value;
     else if (f === 'week') j.week = +el.value;
     else if (f === 'days') j.days = Math.max(1, Math.round(+el.value || 1));
@@ -1304,10 +1436,15 @@ if (typeof module !== 'undefined' && module.exports) module.exports = FCCharts;
     var t = ev.target.closest('button, a');
     if (!t || !$app.contains(t)) return;
     if (t.hasAttribute('data-key')) {
-      var k = t.getAttribute('data-key'), val = done[k] ? 0 : 1;
-      if (val) done[k] = 1; else delete done[k];
-      pending = pending.filter(function (x) { return x.key !== k; });
-      pending.push({ key: k, val: val });
+      var k = t.getAttribute('data-key'), on = t.getAttribute('aria-checked') === 'true';
+      /* unticking a job either of two people can do clears whoever's tick it was */
+      var ks = on ? [k].concat((t.getAttribute('data-also') || '').split(',')).filter(function (x) { return x && done[x]; }) : [k];
+      ks.forEach(function (x) {
+        if (on) delete done[x]; else done[x] = 1;
+        pending = pending.filter(function (y) { return y.key !== x; });
+        pending.push({ key: x, val: on ? 0 : 1 });
+      });
+      if (!on && t.hasAttribute('data-late')) ui.kept[k] = 1;
       store.set('rh.done', done); store.set('rh.pending', pending);
       render(); syncNow(); return;
     }
@@ -1377,6 +1514,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = FCCharts;
     if (!ui.draft) return;
     if (set === 'resetDay') { ui.draft.resetDay = +el.value; render(); return; }
     if (set === 'resetTime') { if (el.value) ui.draft.resetTime = el.value; return; }
+    if (set === 'since') { if (el.value) ui.draft.since = el.value; return; }
     var tm = el.getAttribute('data-time');
     if (tm) { if (el.value) ui.draft.times[tm] = el.value; return; }
     var f = el.getAttribute('data-f');
@@ -1391,7 +1529,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = FCCharts;
   document.addEventListener('visibilitychange', function () {
     if (document.hidden) return;
     var t = midnight();
-    if (+t !== +today) { if (+ui.date === +today) ui.date = t; today = t; render(); }
+    if (+t !== +today) { if (+ui.date === +today) ui.date = t; today = t; ui.kept = {}; render(); }
     syncNow();
   });
   setInterval(function () { if (!document.hidden) syncNow(); }, POLL_MS);
